@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WhoSabi — Find the right skill. Find the right person. Get it done.</title>
+<meta name="description" content="WhoSabi is an AI-powered Nigerian service marketplace connecting clients with skilled artisans and digital freelancers.">
+<meta name="theme-color" content="#0b5d4e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b5d4e'/%3E%3Cpath d='M8 10l3 9 3-6 2 4 3-7 5 0' fill='none' stroke='%23f5c04e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0b5d4e; --primary-d:#084a3f; --accent:#f5c04e; --accent-d:#9a7414;
+  --ink:#14201c; --bg:#f6f4ee; --card:#fffef9; --line:#ddd8c6; --soft:#eef3ec;
+  --muted:#5b6660; --bad:#b3261e; --ok:#1c7a45; --warn:#8a5a00; --warn-bg:#fdf3d7;
+  --rose:#c96f4a; --ease:cubic-bezier(.2,.8,.2,1); --r:18px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.02em;margin:0 0 .5rem;line-height:1.15}
+h1{font-size:clamp(1.9rem,5vw,2.8rem)}h2{font-size:clamp(1.4rem,4vw,2rem)}h3{font-size:1.25rem}h4{font-size:1.05rem}
+p{margin:0 0 .8rem}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
+header{position:sticky;top:0;z-index:40;background:rgba(246,244,238,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+header.scrolled{border-color:var(--line);box-shadow:0 8px 24px -18px rgba(10,40,32,.4)}
+.bar{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:.6rem;justify-content:space-between;padding:.65rem 1rem}
+.mob-actions{display:flex;gap:.3rem;flex-wrap:wrap;max-width:260px;justify-content:flex-end}
+@media(max-width:760px){.mob-actions{width:fit-content}}
+.brand{display:flex;align-items:center;gap:.5rem;font:800 1.25rem Manrope,sans-serif;color:var(--primary);background:none;border:0;cursor:pointer;padding:0}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--primary);color:var(--accent);display:grid;place-items:center;transition:transform .35s var(--ease)}
+.brand:hover .logo{transform:rotate(-8deg) scale(1.08)}
+nav.mainnav{display:flex;gap:.15rem;flex-wrap:wrap;justify-content:flex-end}
+nav.mainnav button{border:0;background:none;color:var(--ink);padding:.5rem .8rem;border-radius:99px;font:600 .92rem Manrope,sans-serif;cursor:pointer}
+nav.mainnav button:hover{background:var(--soft)}nav.mainnav button.on{background:var(--primary);color:#fff}
+.demobar{background:var(--primary-d);color:#dcefe6;font-size:.78rem}
+.demobar .in{max-width:1080px;margin:0 auto;padding:.35rem 1rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.demobar b{color:var(--accent)}
+.demobar button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:.15rem .65rem;font:700 .75rem Manrope,sans-serif;cursor:pointer}
+.demobar button.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+main{margin:0 auto;padding:1.2rem 1rem 5rem;max-width:1080px}
+main.narrow{max-width:640px}main.mid{max-width:820px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem;margin-bottom:1rem}
+label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:inherit;padding:.75rem .85rem;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px rgba(11,93,78,.13)}
+input[type=checkbox],input[type=radio]{width:auto}
+input[type=file]{padding:.5rem;border-style:dashed}
+.hint{font-size:.82rem;color:var(--muted);margin-top:.25rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.go{display:block;width:100%;background:var(--primary);color:#fff;border:0;border-radius:12px;padding:1rem 1.25rem;font:700 1rem Manrope,sans-serif;cursor:pointer;margin-top:1rem;transition:transform .25s var(--ease),box-shadow .25s}
+button.go:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(11,93,78,.55)}
+button.go:disabled{opacity:.5;cursor:wait;transform:none;box-shadow:none}
+button.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:12px;padding:.8rem 1.1rem;font:600 .95rem Manrope,sans-serif;cursor:pointer;border:0}
+button.alt:hover{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.15rem;border-radius:12px;border:0;font:700 .95rem Manrope,sans-serif;cursor:pointer;background:var(--primary);color:#fff;transition:transform .25s var(--ease),box-shadow .25s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(11,93,78,.6)}
+.btn.gold{background:var(--accent);color:var(--ink)}.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{padding:.45rem .8rem;font-size:.85rem}
+.btn.danger{background:var(--bad)}
+.msg{padding:.75rem .95rem;border-radius:12px;margin-top:.9rem;font-weight:500}
+.msg.bad{background:#fbe9e7;color:var(--bad)}.msg.ok{background:#e2f3ea;color:var(--ok)}.msg.info{background:var(--soft)}.msg.warn{background:var(--warn-bg);color:var(--warn)}
+.muted{color:var(--muted)}.sm{font-size:.85rem}.tiny{font-size:.75rem}
+.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .65rem;border-radius:99px;background:var(--soft);font-size:.8rem;font-weight:700;color:var(--primary-d)}
+.chip.gold{background:#fdeec3;color:var(--accent-d)}
+.chip.ver{background:#ddf2e4;color:var(--ok)}
+.chip.pend{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:#fbe9e7;color:var(--bad)}
+.chip.grey{background:#eceae2;color:var(--muted)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.link{background:none;border:0;color:var(--primary);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.back{margin-bottom:.6rem;display:inline-block}
+hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.stars{color:#d9930d;font-weight:800;letter-spacing:.05em;white-space:nowrap}
+.avatar{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.15rem;flex:none}
+.avatar.sm{width:40px;height:40px;border-radius:12px;font-size:.95rem}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--primary-d),var(--primary) 55%,#14755f);color:#fff;border-radius:28px;padding:clamp(1.8rem,5vw,3.4rem);margin-bottom:1.2rem}
+.hero .eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.hero h1{margin:.6rem 0 .8rem}
+.hero p{max-width:36rem;color:#d8efe3;font-size:1.05rem}
+.orb{position:absolute;border-radius:50%;background:var(--accent);opacity:.18;animation:float 9s ease-in-out infinite}
+.o1{width:340px;height:340px;right:-100px;top:-120px}.o2{width:200px;height:200px;right:10%;bottom:-90px;background:#fff;animation-delay:-4s}
+.searchbar{display:flex;gap:.5rem;background:#fff;border-radius:16px;padding:.4rem;margin-top:1.2rem;max-width:640px;position:relative;z-index:1}
+.searchbar input{border:0;box-shadow:none!important;flex:1;min-width:0}
+.searchbar button{flex:none}
+@media(max-width:560px){.searchbar{flex-direction:column}.searchbar button{width:100%}}
+/* category + provider cards */
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;text-align:left;font:inherit;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s;color:var(--ink)}
+.cat:hover{transform:translateY(-4px);box-shadow:0 16px 30px -22px rgba(11,93,78,.6)}
+.cat .ci{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--primary);display:grid;place-items:center;margin-bottom:.5rem}
+.cat b{display:block;font-size:.98rem}.cat span{font-size:.8rem;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:1rem}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s}
+.pc:hover{transform:translateY(-5px);box-shadow:0 22px 38px -26px rgba(11,93,78,.55)}
+.cover{height:118px;display:flex;align-items:flex-end;padding:.8rem;color:#fff;font-weight:800;font-size:1.05rem;position:relative}
+.cover .chip{position:absolute;top:.7rem;right:.7rem}
+.pc .bd{padding:1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.pc .ft{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto;padding-top:.4rem;border-top:1px solid var(--line)}
+.price{font-weight:800;color:var(--primary-d)}
+/* filters */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;margin-bottom:.4rem}
+.filters label{margin:.2rem 0 .3rem;font-size:.85rem}
+.togglerow{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.tgl{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:.45rem .9rem;font:600 .88rem Manrope,sans-serif;cursor:pointer;color:var(--ink)}
+.tgl.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+/* stepper */
+.stp{display:flex;list-style:none;padding:0;margin:0 0 1.3rem;gap:.4rem;flex-wrap:wrap}
+.stp li{display:flex;align-items:center;gap:.4rem;flex:1;font-size:.82rem;font-weight:600;color:var(--muted);min-width:fit-content}
+.stp li::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px;transition:background .5s;min-width:12px}
+.stp li:last-child{flex:none}.stp li:last-child::after{display:none}
+.stp b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:.8rem;flex:none;transition:all .4s var(--ease)}
+.stp .now{color:var(--ink)}.stp .now b{background:var(--primary);color:#fff;box-shadow:0 0 0 4px rgba(11,93,78,.16)}
+.stp .done b{background:var(--rose);color:#fff}.stp .done::after{background:var(--rose)}
+/* status timeline */
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:flex;gap:.7rem;padding:.55rem 0}
+.tl .dot{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;font-size:.75rem;font-weight:800;color:var(--muted)}
+.tl li.done .dot{background:var(--ok);color:#fff}
+.tl li.now .dot{background:var(--accent);color:var(--ink);box-shadow:0 0 0 4px rgba(245,192,78,.3)}
+.tl li.bad .dot{background:var(--bad);color:#fff}
+/* chat */
+.chatlog{display:flex;flex-direction:column;gap:.7rem;margin:1rem 0}
+.bub{max-width:82%;padding:.8rem 1rem;border-radius:18px;font-size:.98rem}
+.bub.me{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:6px}
+.bub.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub .rec{margin-top:.6rem;display:flex;flex-direction:column;gap:.5rem}
+.rec-card{border:1px solid var(--line);border-radius:14px;padding:.7rem;background:var(--bg);display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;font:inherit;cursor:pointer;color:var(--ink)}
+.rec-card:hover{border-color:var(--primary)}
+.quickrow{display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0}
+.chatbar{display:flex;gap:.5rem;position:sticky;bottom:.6rem;background:var(--bg);padding-top:.5rem}
+.chatbar input{flex:1;background:#fff}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tp 1.2s infinite;font-style:normal}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+/* portfolio */
+.pfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
+.pf{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.pf .img{height:130px;display:grid;place-items:center;color:rgba(255,255,255,.9);font-weight:800;text-align:center;padding:.5rem}
+.pf .cap{padding:.6rem .8rem;font-size:.88rem}
+/* tables / lists */
+.lrow{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.9rem;margin-bottom:.7rem;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.lrow:hover{border-color:var(--primary)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin:1rem 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem}
+.kpi b{font-size:1.6rem;display:block;color:var(--primary-d)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem}
+.notif{position:relative}
+.nbadge{position:absolute;top:.25rem;right:.45rem;background:var(--bad);color:#fff;border-radius:99px;font-size:.65rem;font-weight:800;padding:.05rem .4rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -20px rgba(10,40,32,.5);padding:.6rem;min-width:280px;max-width:340px}
+.panel button{display:flex;width:100%;text-align:left;background:none;border:0;padding:.6rem .7rem;border-radius:10px;font:500 .92rem Manrope,sans-serif;cursor:pointer;color:var(--ink);gap:.5rem;align-items:flex-start}
+.panel button:hover{background:var(--soft)}
+.skel{height:210px;border-radius:20px;background:linear-gradient(100deg,var(--soft) 30%,#fff 50%,var(--soft) 70%) 0 0/300% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-300% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes float{50%{transform:translateY(22px) scale(1.05)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0)*80ms)}
+.reveal.in{opacity:1;transform:none}
+#app.enter>*{animation:rise .55s var(--ease) both}#app.enter>:nth-child(2){animation-delay:.05s}#app.enter>:nth-child(n+3){animation-delay:.1s}
+#tabbar{display:none}
+@media(max-width:760px){
+  nav.mainnav{display:none}main{padding-bottom:7rem}
+  #tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,254,249,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:.4rem .3rem calc(.4rem + env(safe-area-inset-bottom,0px))}
+  #tabbar button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:.05rem;padding:.35rem .1rem;border-radius:12px;color:var(--muted);font:600 .68rem Manrope,sans-serif;cursor:pointer}
+  #tabbar button.on{color:var(--primary);background:var(--soft)}
+  .stp span{display:none}.stp .now span{display:inline}
+  .bub{max-width:92%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="bar">
+    <button class="brand" onclick="go('home')" aria-label="WhoSabi home"><span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l3 9 3-6 2 4 3-7 5 0" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>WhoSabi</button>
+    <div class="row" style="gap:.3rem">
+      <nav class="mainnav" id="mainnav" aria-label="Main"></nav>
+      <div id="mobActions" class="mob-actions"></div>
+    </div>
+  </div>
+  <div class="demobar"><div class="in" id="demobar"></div></div>
+</header>
+<div id="wake" class="wake" hidden style="background:var(--accent);padding:.6rem 1rem;text-align:center;font-weight:600" >Waking up…</div>
+<main id="app" class="wide"></main>
+<nav id="tabbar" aria-label="Main"></nav>
+<script>
+"use strict";
+/* ================= 1. SETTINGS ================= */
+const APP = 'WhoSabi';
+const TEST_MODE = true;              // PRD FR9: no validated PSP yet → labelled simulation, never real money
+const REFERRAL_NGN = 500;            // PRD FR13
+const STORE_KEY = 'whosabi_v1';
+const CATEGORIES = [ /* demand-ordered from client survey (n=70): tailoring 39, hair 33, electrical 31, plumbing 24, painting 23, carpentry 21, makeup 15, mechanics 14, cleaning 14 + digital */
+  {id:'tailoring', label:'Tailoring & Fashion', type:'artisan', icon:'shirt', asks:39},
+  {id:'hair', label:'Hair & Barbing', type:'artisan', icon:'scissors', asks:33},
+  {id:'electrical', label:'Electrical', type:'artisan', icon:'bolt', asks:31},
+  {id:'plumbing', label:'Plumbing', type:'artisan', icon:'drop', asks:24},
+  {id:'painting', label:'Painting', type:'artisan', icon:'brush', asks:23},
+  {id:'carpentry', label:'Carpentry', type:'artisan', icon:'hammer', asks:21},
+  {id:'makeup', label:'Makeup Artistry', type:'artisan', icon:'sparkle', asks:15},
+  {id:'mechanics', label:'Mechanics', type:'artisan', icon:'wrench', asks:14},
+  {id:'cleaning', label:'Cleaning Services', type:'artisan', icon:'sparkle', asks:14},
+  {id:'uiux', label:'UI/UX Design', type:'freelancer', icon:'pen', asks:null},
+  {id:'dev', label:'Web & App Development', type:'freelancer', icon:'code', asks:null},
+  {id:'marketing', label:'Digital Marketing', type:'freelancer', icon:'megaphone', asks:null},
+  {id:'content', label:'Content & Copywriting', type:'freelancer', icon:'pen', asks:null},
+  {id:'data', label:'Data Analysis', type:'freelancer', icon:'chart', asks:null},
+];
+const AREAS = ['Lagos — Lekki','Lagos — Ikeja','Lagos — Yaba','Lagos — Surulere','Lagos — Ajah','Abuja — Wuse 2','Abuja — Maitama','Abuja — Gwarinpa','Abuja — Kubwa','Remote / Online'];
+/* ================= 2. SEED PROVIDERS (SAMPLE data for demo) ================= */
+const GRADS = ['linear-gradient(135deg,#0b5d4e,#14755f)','linear-gradient(135deg,#7a4a12,#b97e1e)','linear-gradient(135deg,#334155,#64748b)','linear-gradient(135deg,#7c2d52,#b84a7a)','linear-gradient(135deg,#1e3a5f,#2f6db3)','linear-gradient(135deg,#5b2a86,#8b5cc7)','linear-gradient(135deg,#8a3324,#c2613f)','linear-gradient(135deg,#14532d,#2f8f5b)'];
+let gradI = 0; const grad = () => GRADS[(gradI++) % GRADS.length];
+function pf(title, desc){ return {title, desc, g: grad()}; }
+const PROVIDERS = [
+ {id:'p-adaeze', name:'Adaeze Okafor', business:'Adaeze Tailoring Studio', cat:'tailoring', type:'artisan', service:'Tailoring & Fashion design', city:'Lagos', area:'Lagos — Surulere', rating:4.9, reviews:37, jobs:120, verified:'Verified', priceFrom:25000, priceUnit:'per outfit', avail:'Available this week', years:9,
+  bio:'Lagos fashion designer specialising in bespoke occasion wear, ready-to-wear alterations and bridal styling. Every piece is cut to measure with fittings at each stage.',
+  services:[['Custom dresses & occasion wear',25000],['Bridal & aso-ebi styling',80000],['Alterations',8000]],
+  portfolio:[pf('Coral lace reception dress','Hand-finished lace gown with fitted bodice'),pf('Ankara two-piece set','Custom print matched to client fabric'),pf('Bridal fitting session','Three-stage fitting before delivery day')],
+  reviewList:[['Chiamaka E.','Fitted perfectly, delivered two days early. The finishing is superb.',5],['Funmi A.','Adaeze showed me sketches and fabric options before sewing. Zero stress.',5],['Blessing O.','My aso-ebi dress got compliments all day. Highly recommended.',4]]},
+ {id:'p-tobi', name:'Tobi Balogun', business:'Tobi Designs', cat:'uiux', type:'freelancer', service:'UI/UX Design', city:'Abuja', area:'Remote / Online', rating:4.8, reviews:24, jobs:46, verified:'Verified', priceFrom:150000, priceUnit:'per project', avail:'Taking new projects', years:5,
+  bio:'Product designer helping startups turn rough ideas into clean, testable interfaces. Research, wireframes, high-fidelity design and developer-ready handoff.',
+  services:[['Mobile app design (per screen)',25000],['Full product redesign',350000],['Design audit & UX review',80000]],
+  portfolio:[pf('Fintech onboarding flow','Reduced drop-off in usability test'),pf('E-commerce app UI','42 screens, design system included'),pf('Dashboard redesign','Data-dense views made scannable')],
+  reviewList:[['Ibrahim S.','Clear process, weekly demos, files organised. Our conversion went up.',5],['Ngozi U.','Tobi asked the right questions before designing anything.',5]]},
+ {id:'p-emeka', name:'Emeka Nwosu', business:'Emeka Electricals', cat:'electrical', type:'artisan', service:'Electrical services', city:'Lagos', area:'Lagos — Ikeja', rating:4.7, reviews:52, jobs:210, verified:'Verified', priceFrom:15000, priceUnit:'per visit', avail:'Available today', years:11,
+  bio:'Certified electrician for home wiring, fault-finding, inverter and solar installation, and safety inspections across Ikeja and mainland Lagos.',
+  services:[['Fault-finding & repairs',15000],['Full house wiring (per room)',60000],['Inverter installation',45000]],
+  portfolio:[pf('3-bed rewiring, Ikeja','New consumer unit and lighting circuits'),pf('Solar inverter setup','5kVA hybrid system installed'),pf('Safety audit','Fault traced and certified')],
+  reviewList:[['Mrs Adeyemi','Found the fault others missed for months. Neat, careful work.',5],['Segun L.','Quoted clearly in writing before starting. No surprises.',5]]},
+ {id:'p-fatima', name:'Fatima Bello', business:'Glow by Fatima', cat:'makeup', type:'artisan', service:'Makeup artistry', city:'Abuja', area:'Abuja — Wuse 2', rating:4.9, reviews:61, jobs:180, verified:'Verified', priceFrom:30000, priceUnit:'per face', avail:'Available this weekend', years:6,
+  bio:'Bridal and event makeup artist in Abuja. Trial session included, premium products, and on-location service for weddings and photoshoots.',
+  services:[['Bridal makeup (with trial)',70000],['Event glam',30000],['Photoshoot makeup',40000]],
+  portfolio:[pf('Traditional wedding look',''),pf('Soft glam editorial',''),pf('Engagement shoot makeup','')],
+  reviewList:[['Aisha R.','My makeup lasted from morning ceremony to reception. Flawless.',5],['Kemi T.','Calm, punctual, and understood the brief immediately.',5]]},
+ {id:'p-yemi', name:'Oluwaseun Adeyemi', business:'Yemi Plumbing Works', cat:'plumbing', type:'artisan', service:'Plumbing', city:'Lagos', area:'Lagos — Lekki', rating:4.6, reviews:44, jobs:190, verified:'Pending', priceFrom:10000, priceUnit:'per visit', avail:'Available today', years:7,
+  bio:'Plumber for leaks, water heaters, bathroom fittings and full plumbing rough-in on the Lekki–Ajah corridor. Upfront quote before work starts.',
+  services:[['Leak repair',10000],['Water heater installation',35000],['Bathroom fitting',25000]],
+  portfolio:[pf('Bathroom refit, Lekki Phase 1',''),pf('Water heater replacement',''),pf('Burst pipe emergency repair','')],
+  reviewList:[['Daniel K.','Came same day, fixed the leak, cleaned up after.',4],['Mrs Eze','Transparent pricing. Would hire again.',5]]},
+ {id:'p-blessing', name:'Blessing Eze', business:'Blessing Hair Lounge', cat:'hair', type:'artisan', service:'Hairdressing & Barbing', city:'Lagos', area:'Lagos — Yaba', rating:4.8, reviews:73, jobs:300, verified:'Verified', priceFrom:8000, priceUnit:'per style', avail:'Walk-ins welcome', years:8,
+  bio:'Salon and home-service hairstyling in Yaba: braids, twists, wigs and natural-hair care. Book a slot or request home service within Yaba and Surulere.',
+  services:[['Box braids',18000],['Wig installation',12000],['Home service styling',20000]],
+  portfolio:[pf('Knotless braids',''),pf('Natural hair silk press',''),pf('Bridal updo styling','')],
+  reviewList:[['Teniola M.','Gentle hands, no pain, lasted six weeks.',5],['Halima S.','Booked in the morning, styled by afternoon.',5]]},
+ {id:'p-ibrahim', name:'Ibrahim Musa', business:'Musa Paints & Interiors', cat:'painting', type:'artisan', service:'Painting', city:'Abuja', area:'Abuja — Gwarinpa', rating:4.5, reviews:29, jobs:85, verified:'Verified', priceFrom:40000, priceUnit:'per room', avail:'Available next week', years:10,
+  bio:'Interior and exterior painting for homes and offices in Abuja. Colour consultation, surface prep and washable finishes included.',
+  services:[['Single room painting',40000],['Full flat (3-bed)',180000],['Exterior painting',250000]],
+  portfolio:[pf('3-bed repaint, Gwarinpa',''),pf('Office accent walls',''),pf('Exterior refresh','')],
+  reviewList:[['Peter O.','Finished on schedule, walls look brand new.',4],['Zainab A.','Helped us pick colours that actually work in our light.',5]]},
+ {id:'p-chidi', name:'Chidi Okonkwo', business:'Chidi Carpentry', cat:'carpentry', type:'artisan', service:'Carpentry', city:'Lagos', area:'Lagos — Ajah', rating:4.7, reviews:33, jobs:95, verified:'Pending', priceFrom:20000, priceUnit:'per piece', avail:'Available this week', years:12,
+  bio:'Custom furniture and fittings: wardrobes, kitchen cabinets, beds and office desks built to your measurements in Ajah workshop, delivered across Lagos.',
+  services:[['Wardrobe (custom)',250000],['Kitchen cabinets (per metre)',120000],['Repairs & refinishing',20000]],
+  portfolio:[pf('6-door wardrobe',''),pf('Kitchen cabinet run',''),pf('TV console unit','')],
+  reviewList:[['Mrs Ojo','Solid work, hinges aligned perfectly.',5]]},
+ {id:'p-seun', name:'Seun Bakare', business:'Bakare Auto Works', cat:'mechanics', type:'artisan', service:'Mechanics', city:'Abuja', area:'Abuja — Kubwa', rating:4.4, reviews:38, jobs:150, verified:'Verified', priceFrom:12000, priceUnit:'diagnostics', avail:'Available today', years:13,
+  bio:'Mobile mechanic and workshop diagnostics in Kubwa and environs: engine, electrical faults, suspension and routine servicing with written estimates.',
+  services:[['Computer diagnostics',12000],['General servicing',30000],['Brake service',25000]],
+  portfolio:[pf('Engine diagnostics session',''),pf('Suspension overhaul',''),pf('Fleet service contract','')],
+  reviewList:[['Abdul F.','Explained the fault with photos before touching anything.',4]]},
+ {id:'p-amaka', name:'Amaka Ibeh', business:'Sparkle Homes Cleaning', cat:'cleaning', type:'artisan', service:'Cleaning services', city:'Lagos', area:'Lagos — Lekki', rating:4.8, reviews:57, jobs:240, verified:'Verified', priceFrom:35000, priceUnit:'per session', avail:'Available this week', years:4,
+  bio:'Trained cleaning crew for homes, short-lets and offices in Lekki and Ajah. Deep cleans, move-out cleans and recurring weekly plans.',
+  services:[['Deep clean (3-bed)',50000],['Move-out clean',65000],['Weekly home plan',35000]],
+  portfolio:[pf('Short-let turnover clean',''),pf('Deep clean before move-in',''),pf('Office weekly routine','')],
+  reviewList:[['Rentals NG','Our guests keep complimenting the apartments.',5],['Mrs Franklin','Same trusted team every week.',5]]},
+ {id:'p-nnenna', name:'Nnenna Obi', business:'Nnenna Builds', cat:'dev', type:'freelancer', service:'Web & App Development', city:'Abuja', area:'Remote / Online', rating:4.9, reviews:19, jobs:31, verified:'Verified', priceFrom:250000, priceUnit:'per project', avail:'Taking new projects', years:6,
+  bio:'Full-stack developer building fast, accessible web apps and e-commerce for Nigerian businesses. Includes deployment, training and 30 days of fixes.',
+  services:[['Business website',250000],['E-commerce store',600000],['Web app (MVP)',900000]],
+  portfolio:[pf('Logistics booking platform',''),pf('Fashion e-commerce store',''),pf('School management dashboard','')],
+  reviewList:[['Founder, SendBox NG','Shipped on time, docs included. Rare.',5]]},
+ {id:'p-kayode', name:'Kayode Ajayi', business:'Kayode Grows Brands', cat:'marketing', type:'freelancer', icon:'megaphone', service:'Digital Marketing', city:'Lagos', area:'Remote / Online', rating:4.6, reviews:27, jobs:58, verified:'Pending', priceFrom:80000, priceUnit:'per month', avail:'Available this month', years:5,
+  bio:'Performance marketer for small businesses: social ads, content calendars and monthly reporting in plain language. No lock-in contracts.',
+  services:[['Monthly growth retainer',120000],['Ad campaign setup',80000],['Social media management',60000]],
+  portfolio:[pf('Instagram growth campaign','+38% qualified enquiries'),pf('Product launch ads',''),pf('Content calendar system','')],
+  reviewList:[['Owner, Glow NG','First agency that reports numbers I understand.',4]]},
+];
+const catOf = id => CATEGORIES.find(c => c.id === id) || {};
+const providerById = id => PROVIDERS.find(p => p.id === id);
+const initials = n => n.split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase();
+const avGrad = p => { let h=0; for (const ch of p.name) h=(h*31+ch.charCodeAt(0))%997; return GRADS[h%GRADS.length]; };
+/* ================= 3. HELPERS ================= */
+const $ = id => document.getElementById(id);
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sid = x => String(x ?? '').replace(/[^\w-]/g,'');
+const safeUrl = u => /^https:\/\/[^\s'"()<>\\]+$/.test(String(u||'')) ? u : '';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const naira = n => '₦' + Number(n||0).toLocaleString('en-NG');
+const dayFmt = x => x ? new Date(x).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}) : '';
+const stars = r => '★★★★★'.slice(0, Math.round(r)) + '☆☆☆☆☆'.slice(0, 5-Math.round(r));
+const uid = p => p + '-' + Math.random().toString(36).slice(2,8);
+const P = {
+ home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>', search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18"/><path d="M12 8c-1-4-5-4-5-1.5C7 8 12 8 12 8zm0 0c1-4 5-4 5-1.5C17 8 12 8 12 8z"/>',
+ bell:'<path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>', arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/>', spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.6L22 18.5l-2.1.9L19 22l-.9-2.6L16 18.5l2.1-.9z"/>',
+ pin:'<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>', check:'<path d="M4 12.5l5 5L20 6.5"/>', x:'<path d="M5 5l14 14M19 5L5 19"/>',
+ shirt:'<path d="M8 3L3 7l2 4 2-1v11h10V10l2 1 2-4-5-4a4 4 0 0 1-8 0z"/>', scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M14.5 14.5L20 20"/>',
+ bolt:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>', drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ brush:'<path d="M15 3l6 6-8.5 2.5L10 9z"/><path d="M10 9l-1.5 5L4 20l-1-1 6-6.5"/>', hammer:'<path d="M14 4l6 6M12 6l6 6-9 9H3v-6z"/><path d="M12 6l3-3 6 6-3 3"/>',
+ wrench:'<path d="M14.5 6.5a4.5 4.5 0 0 1 6-4L17 7l3 3 4.5-3.5a4.5 4.5 0 0 1-6 4l-7 7-4-4z"/>', sparkle:'<path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/>',
+ pen:'<path d="M4 20l4-1L19.5 7.5a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14.5 6l3.5 3.5"/>', code:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
+ megaphone:'<path d="M3 11v3l4 1 1 6h3l-1-5.5L21 18V5L7 10z"/>', chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>', grid2:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>', share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/>'
+};
+const I = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.grid}</svg>`;
+const vChip = p => p.verified==='Verified' ? `<span class="chip ver">${I('shield')} Verified ID</span>` : p.verified==='Pending' ? `<span class="chip pend">Verification pending</span>` : `<span class="chip grey">Not verified</span>`;
+const msg = () => (S.info?`<div class="msg info">${esc(S.info)}</div>`:'')+(S.error?`<div class="msg bad" role="alert">${esc(S.error)}</div>`:'')+(S.ok?`<div class="msg ok">${esc(S.ok)}</div>`:'');
+const backTo = (to,label,arg) => `<button class="link back" onclick="go('${sid(to)}'${arg?',\''+sid(arg)+'\'':''})">← ${esc(label)}</button>`;
+const emptyCard = (t,btn,to,arg) => `<div class="card"><p>${esc(t)}</p>${btn?`<button class="go" onclick="go('${sid(to)}'${arg?',\''+sid(arg)+'\'':''})">${esc(btn)}</button>`:''}</div>`;
+const stepper = (steps, cur) => `<ol class="stp" aria-label="Progress">${steps.map((t,i)=>`<li class="${i<cur?'done':i===cur?'now':''}"><b>${i<cur?'✓':i+1}</b><span>${esc(t)}</span></li>`).join('')}</ol>`;
+const statusPill = s => ({submitted:['grey','Request submitted'],awaiting_response:['pend','Awaiting provider response'],accepted:['gold','Accepted'],in_progress:['gold','In progress'],awaiting_confirmation:['pend','Awaiting your confirmation'],completed:['ver','Completed'],cancelled:['bad','Cancelled'],disputed:['bad','Disputed']}[s]||['grey',s]);
+/* ================= 4. STATE ================= */
+const freshDB = () => ({
+  users:[
+    {id:'u-client-demo', name:'Danjuma Bello', email:'danjuma@who.test', pass:'demo1234', role:'client', area:'Lagos — Lekki', credits:0, pendingCredits:0, refCode:'DANJUMA500',
+      referrals:[{name:'Chiamaka E.', status:'Registered — no reward yet', date:'2026-11-30'}, {name:'Teniola M.', status:'Qualified — ₦500 credit earned', date:'2026-12-02', credit:500}]},
+    {id:'u-prov-demo', name:'Adaeze Okafor', email:'adaeze@who.test', pass:'demo1234', role:'provider', providerId:'p-adaeze', cat:'tailoring', verified:'Verified', area:'Lagos — Surulere'},
+    {id:'u-admin', name:'TBR Admin', email:'admin@who.test', pass:'admin1234', role:'admin'},
+  ],
+  engagements:[
+    {id:'e-demo1', clientId:'u-client-demo', providerId:'p-emeka', service:'Electrical services', title:'Fix kitchen sockets sparking', desc:'Two kitchen sockets spark when the kettle is on. Need fault-finding visit.', budget:25000, timeline:'This week', status:'in_progress', payState:'held', amount:25000, created:'2026-12-01',
+     thread:[{from:'client', text:'Hello Emeka, our kitchen sockets spark when we use the microwave. Can you come this week?', at:'Mon 10:15'},{from:'provider', text:'Good morning. I can come Thursday 11am. ₦25,000 covers fault-finding and repair parts.', at:'Mon 10:40'},{from:'client', text:'Thursday works. Please keep it within ₦25,000.', at:'Mon 10:44'}]},
+    {id:'e-demo2', clientId:'u-client-demo', providerId:'p-blessing', service:'Hairdressing & Barbing', title:'Knotless braids (home service)', desc:'Home service in Yaba, long braids, hair provided.', budget:18000, timeline:'Saturday', status:'completed', payState:'released', amount:18000, created:'2026-11-24', reviewed:true},
+  ],
+  notifs:[
+    {id:'n1', userId:'u-client-demo', text:'Emeka accepted your request — payment held in escrow (TEST MODE).', read:false, at:'Today'},
+    {id:'n2', userId:'u-prov-demo', text:'New request from Danjuma Bello for tailoring.', read:false, at:'Today'},
+  ],
+  verifyQueue:[
+    {id:'v1', providerId:'p-yemi', name:'Oluwaseun Adeyemi', docType:"Driver's licence", status:'Pending'},
+    {id:'v2', providerId:'p-chidi', name:'Chidi Okonkwo', docType:'National ID', status:'Pending'},
+    {id:'v3', providerId:'p-kayode', name:'Kayode Ajayi', docType:'Passport', status:'Pending'},
+  ],
+  myProfile:null, aiDraft:null, reports:[{id:'r1', target:'A suspicious review on Bakare Auto Works', by:'Danjuma B.', status:'Open'}],
+  seq:3,
+});
+let DB;
+try { DB = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || freshDB(); } catch { DB = freshDB(); }
+const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); } catch {} };
+const S = { user:null, view:'home', arg:'', mode:'in', error:'', ok:'', info:'', busy:false, next:'',
+  f:{ q:'', cat:'', city:'', area:'', maxPrice:'', minRating:'', verifiedOnly:false, availOnly:false, sort:'recommended' },
+  chat:[], aiStage:'start', aiCtx:{}, detailSaved:{}, detailTab:'work',
+  onb:{ step:0, cat:'', fields:{}, portfolio:[], ai:null, approved:false, idType:'', idName:'' },
+  req:{ providerId:'', service:'', title:'', desc:'', budget:'', timeline:'', attach:'' },
+  pay:{ engId:'', agree:false }, review:{ stars:0, text:'' }, dashTab:'requests', adminTab:'verify' };
+try { const s = JSON.parse(sessionStorage.getItem('whosabi_sess')||'null'); if (s) S.user = DB.users.find(u=>u.id===s.id)||null; } catch {}
+const persistSess = () => { try { S.user ? sessionStorage.setItem('whosabi_sess', JSON.stringify({id:S.user.id})) : sessionStorage.removeItem('whosabi_sess'); } catch {} };
+const me = () => S.user;
+const myEngagements = () => DB.engagements.filter(e => e.clientId===S.user?.id || e.providerId===S.user?.providerId);
+const unread = () => S.user ? DB.notifs.filter(n=>n.userId===S.user.id && !n.read).length : 0;
+function notify(userId, text){ DB.notifs.unshift({id:uid('n'), userId, text, read:false, at:'Just now'}); save(); }
+/* ================= 5. MOCK API SEAM (swap for real backend) ================= */
+const api = {
+  async delay(ms=350){ await wait(ms); },
+  async register(body){ await this.delay(); if (DB.users.some(u=>u.email.toLowerCase()===body.email.toLowerCase())) throw new Error('An account with this email already exists. Try signing in.'); const u={id:uid('u'), ...body, credits:0, pendingCredits:0, refCode: (body.name.split(' ')[0].toUpperCase().replace(/[^A-Z]/g,'')||'USER')+Math.floor(100+Math.random()*900), referrals:[]}; DB.users.push(u); save(); return u; },
+  async login(email, pass){ await this.delay(); const u=DB.users.find(x=>x.email.toLowerCase()===email.toLowerCase() && x.pass===pass); if(!u) throw new Error('Email or password is incorrect.'); return u; },
+  async searchProviders(f){ await this.delay(250); let list = PROVIDERS.filter(p=>{
+    if(f.cat && p.cat!==f.cat) return false;
+    if(f.city && p.city!==f.city) return false;
+    if(f.area && p.area!==f.area) return false;
+    if(f.maxPrice && p.priceFrom>Number(f.maxPrice)) return false;
+    if(f.minRating && p.rating<Number(f.minRating)) return false;
+    if(f.verifiedOnly && p.verified!=='Verified') return false;
+    if(f.q){ const q=f.q.toLowerCase(); const hay=(p.name+' '+p.business+' '+p.service+' '+(catOf(p.cat).label||'')+' '+p.area).toLowerCase(); if(!hay.includes(q) && !q.split(/\s+/).some(w=>w.length>2 && hay.includes(w))) return false; }
+    return true; });
+    if(f.sort==='price-low') list.sort((a,b)=>a.priceFrom-b.priceFrom);
+    else if(f.sort==='price-high') list.sort((a,b)=>b.priceFrom-a.priceFrom);
+    else if(f.sort==='rating') list.sort((a,b)=>b.rating-a.rating);
+    else list.sort((a,b)=>((b.verified==='Verified')-(a.verified==='Verified')) || (b.rating*b.reviews)-(a.rating*a.reviews));
+    return list; },
+  async createEngagement(e){ await this.delay(); const eng={id:uid('e'), ...e, status:'submitted', payState:'none', created:new Date().toISOString().slice(0,10), thread:[{from:'client', text:e.openMsg||('Hello, I would like help with: '+e.title), at:'Just now'}]}; DB.engagements.unshift(eng); save(); return eng; },
+  async transition(engId, patch, msgText){ await this.delay(); const e=DB.engagements.find(x=>x.id===engId); if(!e) throw new Error('Engagement not found.'); Object.assign(e, patch); save(); return e; },
+  async paySim(engId){ await this.delay(700); const e=DB.engagements.find(x=>x.id===engId); e.payState='held'; e.status='accepted'; save(); return e; },
+  async release(engId){ await this.delay(500); const e=DB.engagements.find(x=>x.id===engId); e.payState='released'; e.status='completed'; save();
+    // referral reward: first paid completion by referred client credits referrer (demo: credit Danjuma if this client is a referred demo)
+    return e; },
+  async aiRecommend(ctx){ await this.delay(650); return this.searchProviders({q:ctx.service||'', cat:ctx.cat||'', city:ctx.city||'', area:ctx.area||'', maxPrice:ctx.budget||'', verifiedOnly:false}); },
+  async aiProfileDraft(input){ await this.delay(800); const name=input.business||input.name||'your business'; const svc=input.services||'your services';
+    // Guardrail demo: only rephrases supplied info, adds no new claims.
+    return { bio:`${name} offers ${svc}. ${input.experience?('Experience: '+input.experience+'. '):''}${input.location?('Based in '+input.location+'. '):''}Message me to discuss your project, timeline and budget.`,
+      services: String(svc).split(',').map(s=>s.trim()).filter(Boolean).map(s=>({title:s, desc:`${s} — confirmed scope and price agreed before work begins.`, price:input.price?Number(input.price):''})),
+      captions:(input.captions||[]).map(c=>c||'Recent work completed for a client.') }; },
+};
+/* narrative AI profile builder (rule-based paraphrase of supplied text) */
+function aiDraftFromText(raw){
+  const clean = String(raw||'').replace(/\s+/g,' ').trim();
+  if(!clean) return null;
+  const sentences = clean.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+  const first = sentences[0] ? sentences[0].replace(/[.!?]+$/,'') : clean;
+  return { bio: `I help clients with ${first.charAt(0).toLowerCase()+first.slice(1)}. ${sentences.slice(1,3).join(' ')}`.trim(),
+    services: sentences.slice(0,3).map((s,i)=>({title: s.replace(/[.!?]+$/,'').slice(0,60), desc: s, price:''})) };
+}
+/* AI discovery parser: keyword map grounded in real categories */
+const AI_MAP = [
+  {k:['tailor','fashion','dress','aso','sew','gown','fabric','outfit'], cat:'tailoring', label:'Tailoring & Fashion'},
+  {k:['hair','braid','barb','wig','salon','twist'], cat:'hair', label:'Hair & Barbing'},
+  {k:['electric','socket','wiring','inverter','solar','light','power'], cat:'electrical', label:'Electrical services'},
+  {k:['plumb','leak','pipe','water heater','toilet','bathroom'], cat:'plumbing', label:'Plumbing'},
+  {k:['paint','wall','room paint'], cat:'painting', label:'Painting'},
+  {k:['carpent','furniture','wardrobe','cabinet','wood','bed'], cat:'carpentry', label:'Carpentry'},
+  {k:['makeup','make-up','bridal makeup','glam'], cat:'makeup', label:'Makeup artistry'},
+  {k:['mechanic','car repair','engine','diagnostic','brake'], cat:'mechanics', label:'Mechanics'},
+  {k:['clean','deep clean','cleaning'], cat:'cleaning', label:'Cleaning services'},
+  {k:['ui','ux','design','app design','figma'], cat:'uiux', label:'UI/UX Design'},
+  {k:['develop','website','web app','ecommerce','e-commerce','software'], cat:'dev', label:'Web & App Development'},
+  {k:['marketing','ads','social media','instagram growth'], cat:'marketing', label:'Digital Marketing'},
+  {k:['content','copywrit','article'], cat:'content', label:'Content & Copywriting'},
+  {k:['data','analyst','dashboard','excel'], cat:'data', label:'Data Analysis'},
+];
+function parseNeed(text){
+  const t = ' ' + String(text||'').toLowerCase() + ' ';
+  let best=null, score=0;
+  for(const m of AI_MAP){ let s=0; for(const k of m.k) if(t.includes(k)) s += k.length>4?2:1; if(s>score){score=s; best=m;} }
+  const area = AREAS.find(a => t.includes(a.split('—')[1].trim().toLowerCase())) || (/abuja/.test(t)?'Abuja':/lagos|lekki|ikeja|yaba|surulere|ajah/.test(t)?'Lagos':'');
+  const bud = String(text||'').match(/(\d[\d,]*)\s*(k|000)?\b/);
+  let budget=''; if(bud && ((bud[2]) || Number(bud[1].replace(/,/g,''))>=1000)) budget = bud[2]==='k' ? Number(bud[1])*1000 : Number(bud[1].replace(/,/g,''));
+  return {cat: best?best.cat:'', catLabel: best?best.label:'', area, city: area==='Abuja'?'Abuja':area==='Lagos'?'Lagos':(/abuja/.test(t)?'Abuja':/lagos/.test(t)?'Lagos':''), budget: budget?String(budget):'', raw:text};
+}
+/* ================= 6. NAVIGATION ================= */
+const clientNav = [['home','Discover','home'],['search','Search','search'],['ai','AI Assistant','spark'],['myjobs','My jobs','cal'],['rewards','Rewards','gift']];
+const provNav = [['pdash','Dashboard','grid'],['search','Search','search'],['ai','AI Assistant','spark'],['onboarding','My profile','user'],['rewards','Rewards','gift']];
+const adminNav = [['admin','Admin','shield'],['search','Search','search']];
+function navItems(){ return !S.user ? clientNav : S.user.role==='admin' ? adminNav : S.user.role==='provider' ? provNav : clientNav; }
+const NEED_AUTH = ['ai','myjobs','rewards','pdash','onboarding','admin','request','paynow','engage'];
+function go(view, arg=''){
+  S.error=''; S.ok=''; S.info=''; S.busy=false;
+  if(NEED_AUTH.includes(view) && !S.user){ S.next=view; S.nextArg=arg; S.mode='in'; S.info='Sign in or create an account to continue.'; view='auth'; }
+  if(view==='admin' && S.user?.role!=='admin'){ S.info='Admins only. Sign in with an admin account to open this screen.'; view=S.user?'home':'auth'; if(!S.user){S.next='admin'; S.mode='in';} }
+  S.view=view; S.arg=arg; draw(); window.scrollTo(0,0);
+}
+function draw(){
+  const app=$('app'); const on=k=>S.view===k?'on':'';
+  $('mainnav').innerHTML = navItems().map(n=>`<button class="${on(n[0])}" onclick="go('${n[0]}')">${esc(n[1])}</button>`).join('')
+    + (S.user?`<button class="notif" onclick="go('notifs')" aria-label="Notifications">${I('bell')}${unread()?`<span class="nbadge">${unread()}</span>`:''}</button><button onclick="signOut()">Sign out (${esc(S.user.name.split(' ')[0])})</button>`
+              :`<button onclick="go('auth')">Sign in</button>`);
+  $('mobActions').innerHTML = S.user
+    ? `<button class="link notif" onclick="go('notifs')" aria-label="Notifications" style="position:relative">${I('bell')}${unread()?`<span class="nbadge">${unread()}</span>`:''}</button><button class="link" onclick="signOut()">Out</button>`
+    : `<button class="link" onclick="go('auth')">Sign in</button>`;
+  $('tabbar').innerHTML = navItems().slice(0,5).map(n=>`<button class="${on(n[0])}" onclick="go('${n[0]}')">${I(n[2])}<span>${esc(n[1])}</span></button>`).join('')
+    + (S.user?`<button class="${on('notifs')}" onclick="go('notifs')">${I('bell')}<span>Alerts${unread()?' ('+unread()+')':''}</span></button>`:`<button class="${on('auth')}" onclick="go('auth')">${I('user')}<span>Sign in</span></button>`);
+  $('demobar').innerHTML = `<b>DEMO</b><span>Sample data only — no real providers or money. TEST MODE escrow. One-tap roles:</span>`
+    + ['client','provider','admin'].map(r=>`<button class="${S.user?.role===r?'on':''}" onclick="demoLogin('${r}')">${r==='client'?'Client (Danjuma)':r==='provider'?'Provider (Adaeze)':'Admin'}</button>`).join('')
+    + (S.user?`<button onclick="signOut()">Sign out</button>`:'') + `<button onclick="resetDemo()" title="Restore starting demo data">Reset demo</button>`;
+  document.querySelectorAll('nav.mainnav button, #tabbar button').forEach(()=>{});
+  app.className = ['home','detail','engage'].includes(S.view)?'wide':['auth','request','paynow','onboarding','rewards','notifs'].includes(S.view)?'narrow':'wide';
+  if(['detail','engage','request'].includes(S.view)) app.className='mid';
+  const routes={home:vHome, auth:vAuth, search:vSearch, detail:vDetail, ai:vAI, request:vRequest, paynow:vPay, engage:vEngage, myjobs:vMyJobs, pdash:vPDash, onboarding:vOnboarding, rewards:vRewards, notifs:vNotifs, admin:vAdmin};
+  const fn = routes[S.view]||vHome;
+  app.innerHTML = fn();
+  app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
+  const io = window.__io || (window.__io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08}));
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  if(S.view==='home') loadHomeFeatured();
+  if(S.view==='search') loadSearch();
+  if(S.view==='ai') aiBoot();
+  if(S.view==='detail') afterDetail();
+  hydrateForm();
+}
+window.addEventListener('scroll',()=>$('hd').classList.toggle('scrolled',scrollY>8),{passive:true});
+async function run(fn){ if(S.busy) return; S.busy=true; S.error=''; drawSoft(); try{ await fn(); }catch(e){ S.error=e.message||'Something went wrong. Please try again.'; } S.busy=false; draw(); }
+function drawSoft(){ /* keep inputs: only disable buttons by redraw-safe flag */ document.querySelectorAll('button.go').forEach(b=>b.disabled=true); }
+function hydrateForm(){ /* restore AI chat scroll */ const log=$('chatlog'); if(log) log.scrollTop=log.scrollHeight; }
+function signOut(){ S.user=null; persistSess(); S.view='home'; S.arg=''; draw(); }
+async function demoLogin(role){
+  const email = role==='client'?'danjuma@who.test':role==='provider'?'adaeze@who.test':'admin@who.test';
+  const pass = role==='admin'?'admin1234':'demo1234';
+  try{ S.user = await api.login(email, pass); persistSess(); S.ok=`Signed in as ${S.user.name} (${S.user.role}). Demo password: ${pass}`; const nx=S.next; S.next=''; go(nx||(role==='provider'?'pdash':role==='admin'?'admin':'home')); }
+  catch(e){ S.error=e.message; draw(); }
+}
+/* ================= 7. SHARED COMPONENTS ================= */
+function providerCard(p, i=0){
+  return `<article class="pc reveal" style="--d:${i%4}">
+    <div class="cover" style="background:${avGrad(p)}">${vChip(p)}<span>${esc(p.service)}</span></div>
+    <div class="bd">
+      <div class="row between"><div class="row"><span class="avatar sm" style="background:${avGrad(p)}">${esc(initials(p.name))}</span><div><h3 style="margin:0">${esc(p.business)}</h3><div class="muted sm">${esc(p.name)} · ${esc(p.area)}</div></div></div></div>
+      <div><span class="stars">${stars(p.rating)}</span> <b>${p.rating}</b> <span class="muted">(${p.reviews} reviews · ${p.jobs} jobs)</span></div>
+      <p class="sm" style="margin:0">${esc(p.bio.slice(0,130))}…</p>
+      <div class="row"><span class="chip">${I('clock')} ${esc(p.avail)}</span><span class="chip grey">${p.years} yrs experience</span></div>
+      <div class="ft"><span><span class="muted sm">from</span> <span class="price">${naira(p.priceFrom)}</span> <span class="muted sm">${esc(p.priceUnit)}</span></span>
+      <button class="btn sm" onclick="go('detail','${sid(p.id)}')">View profile</button></div>
+    </div></article>`;
+}
+function skeleton(n=3){ return `<div class="pgrid">${'<div class="skel"></div>'.repeat(n)}</div>`; }
+function statusTimeline(e){
+  const steps=['Request submitted','Provider accepted','Payment held in escrow','Work in progress','Completed'];
+  let cur=0;
+  if(e.status==='submitted') cur=0; else if(e.status==='awaiting_response') cur=1;
+  else if(e.status==='accepted') cur=e.payState==='held'?2:1;
+  else if(e.status==='in_progress') cur=e.payState==='held'?3:2;
+  else if(e.status==='awaiting_confirmation') cur=3;
+  else if(e.status==='completed') cur=4;
+  if(e.status==='cancelled'||e.status==='disputed') return `<div class="msg ${e.status==='disputed'?'bad':'warn'}">${e.status==='disputed'?'This engagement is disputed. An admin will review it.':'This engagement was cancelled.'}</div>`;
+  return `<ol class="tl">${steps.map((t,i)=>`<li class="${i<cur?'done':i===cur?(e.status==='completed'?'done':'now'):''}"><span class="dot">${i<cur?'✓':i+1}</span><div><b>${esc(t)}</b>${i===cur&&e.status!=='completed'?'<div class="muted sm">You are here</div>':''}</div></li>`).join('')}</ol>`;
+}
+/* ================= 8. SCREENS: HOME / AUTH / SEARCH ================= */
+function vHome(){
+  return `<section class="hero reveal in"><span class="orb o1"></span><span class="orb o2"></span>
+    <div class="eyebrow">Lagos · Abuja · Nigeria</div>
+    <h1>Find the right skill.<br>Find the right person.</h1>
+    <p>WhoSabi connects you with trusted artisans and digital freelancers — verified profiles, real portfolios, honest reviews, and secure escrow payments. <b style="color:var(--accent)">Get it done.</b></p>
+    <form class="searchbar" onsubmit="event.preventDefault();homeSearch()">
+      <input id="homeQ" placeholder="Describe what you need — e.g. “fix kitchen sockets in Lekki”" aria-label="Search services" autocomplete="off">
+      <button class="btn" type="submit">${I('search')} Search</button>
+      <button class="btn gold" type="button" onclick="go('ai')">${I('spark')} Ask AI</button>
+    </form></section>
+  ${msg()}
+  <h2 class="reveal">Browse by service</h2>
+  <p class="muted reveal">Ordered by what clients in our research (n=70) hire most. Digital services are also available.</p>
+  <div class="catgrid">${CATEGORIES.map((c,i)=>`<button class="cat reveal" style="--d:${i%5}" onclick="S.f={...S.f,cat:'${c.id}',q:''};go('search')"><span class="ci">${I(c.icon)}</span><b>${esc(c.label)}</b><span>${c.asks?c.asks+' of 70 clients hire this':(c.type==='freelancer'?'Digital freelancer':'Artisan')}</span></button>`).join('')}</div>
+  <div class="card reveal"><div class="row between"><div><h3 style="margin:0">How WhoSabi keeps you safe</h3><p class="muted sm" style="margin:.3rem 0">92.9% of clients in our research had a disappointing experience. Trust is built in, not bolted on.</p></div></div>
+    <div class="grid2" style="margin-top:.8rem">
+      <div><b>${I('shield')} Verified identity</b><p class="sm muted">Providers submit ID for admin review. The badge shows on every profile.</p></div>
+      <div><b>${I('wallet')} Escrow payments</b><p class="sm muted">Money is held safely until you confirm the work is done. (Demo uses a labelled simulation.)</p></div>
+      <div><b>${I('star')} Real reviews</b><p class="sm muted">Only clients with a completed engagement can review.</p></div>
+      <div><b>${I('gift')} Client rewards</b><p class="sm muted">Refer friends and earn ₦500 service credit when they complete their first paid job.</p></div>
+    </div></div>
+  <h2 class="reveal">Featured verified providers</h2>
+  <div id="featWrap">${skeleton(3)}</div>
+  <div class="card reveal" style="background:var(--primary-d);color:#dcefe6;border-color:var(--primary-d)"><h3 style="color:#fff">Are you a skilled professional?</h3><p>59.5% of professionals in our research lost jobs because clients couldn't find their work. Build a WhoSabi profile in minutes with our AI Profile Builder, get verified, and receive requests.</p><button class="btn gold" onclick="go('onboarding')">Build my profile ${I('arrow')}</button></div>`;
+}
+async function loadHomeFeatured(){ try{ const list=await api.searchProviders({verifiedOnly:true, sort:'rating'}); const el=$('featWrap'); if(el) el.innerHTML=`<div class="pgrid">${list.slice(0,3).map(providerCard).join('')}</div>`; }catch{} }
+function homeSearch(){ const q=($('homeQ')?.value||'').trim(); const parsed=parseNeed(q); S.f={q: parsed.catLabel||q, cat:parsed.cat, city:parsed.city, area:parsed.area, maxPrice:parsed.budget, minRating:'', verifiedOnly:false, availOnly:false, sort:'recommended'}; go('search'); }
+function vAuth(){
+  const referralHint = S.mode==='up' ? `<label>Referral code (optional)<input id="aRef" placeholder="e.g. DANJUMA500" autocomplete="off"><span class="hint">If a friend referred you, add their code. You both benefit when you complete your first paid job (₦500 credit).</span></label>` : '';
+  return `${backTo('home','Back to home')}<h1>${S.mode==='up'?'Create your account':'Welcome back'}</h1>${msg()}
+  <div class="row" style="margin-bottom:1rem" role="tablist"><button class="tgl ${S.mode==='in'?'on':''}" onclick="S.mode='in';draw()">Sign in</button><button class="tgl ${S.mode==='up'?'on':''}" onclick="S.mode='up';draw()">Create account</button></div>
+  <form class="card" onsubmit="event.preventDefault();doAuth()">
+    ${S.mode==='up'?`<label>Your name<input id="aName" required autocomplete="name" placeholder="e.g. Chiamaka Eze"></label>
+    <label>I am a…<select id="aRole"><option value="client">Client — I need to hire someone</option><option value="provider">Service Provider — I want work</option></select></label>`:''}
+    <label>Email<input id="aEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <label>Password<input id="aPass" type="password" required autocomplete="${S.mode==='up'?'new-password':'current-password'}"><span class="hint">Demo accounts: danjuma@who.test / adaeze@who.test · password demo1234 · admin@who.test / admin1234</span></label>
+    ${referralHint}
+    <button class="go" ${S.busy?'disabled':''}>${S.busy?'Please wait…':(S.mode==='up'?'Create account':'Sign in')}</button>
+    <p class="muted sm" style="margin-top:.8rem">${S.mode==='up'?'Already have an account?':'New to WhoSabi?'} <button type="button" class="link" onclick="S.mode='${S.mode==='up'?'in':'up'}';draw()">${S.mode==='up'?'Sign in':'Create account'}</button></p>
+  </form>`;
+}
+async function doAuth(){
+  const email=$('aEmail').value.trim(), pass=$('aPass').value;
+  await run(async()=>{
+    if(S.mode==='up'){
+      const name=$('aName').value.trim(), role=$('aRole').value, ref=($('aRef')?.value||'').trim().toUpperCase();
+      let referredBy=null;
+      if(ref){ const referrer=DB.users.find(u=>u.refCode===ref && u.role==='client'); if(referrer && referrer.email.toLowerCase()!==email.toLowerCase()) referredBy=referrer.id; }
+      const u=await api.register({name,email,pass:pass,role,referredBy:referredBy||null});
+      if(referredBy){ const r=DB.users.find(x=>x.id===referredBy); r.referrals.push({name:u.name, status:'Registered — reward pending first paid job', date:new Date().toISOString().slice(0,10)}); save(); }
+      S.user=u; persistSess(); S.ok='Account created. Welcome to WhoSabi!'+(referredBy?' Your referral has been recorded.':'');
+    } else { S.user=await api.login(email,pass); persistSess(); S.ok='Signed in as '+S.user.name+'.'; }
+    const nx=S.next, na=S.nextArg; S.next=''; S.nextArg='';
+    go(nx?nx:(S.user.role==='provider'?'pdash':S.user.role==='admin'?'admin':'home'), na||'');
+    if(S.ok) { /* keep welcome msg visible on target via draw already done */ }
+  });
+}
+function vSearch(){
+  const f=S.f;
+  return `${backTo('home','Home')}<h1>Find a provider</h1>${msg()}
+  ${S.info?`<div class="msg info">${esc(S.info)}</div>`:''}
+  <form class="card" onsubmit="event.preventDefault();applyFilters()">
+    <label>Search<input id="fQ" value="${esc(f.q)}" placeholder="Service, name or keyword — e.g. plumber, braids, wedding dress"></label>
+    <div class="filters">
+      <div><label>Category<select id="fCat"><option value="">All categories</option>${CATEGORIES.map(c=>`<option value="${c.id}" ${f.cat===c.id?'selected':''}>${esc(c.label)}</option>`).join('')}</select></label></div>
+      <div><label>City<select id="fCity"><option value="">Lagos & Abuja</option><option ${f.city==='Lagos'?'selected':''}>Lagos</option><option ${f.city==='Abuja'?'selected':''}>Abuja</option></select></label></div>
+      <div><label>Area<select id="fArea"><option value="">Anywhere</option>${AREAS.map(a=>`<option ${f.area===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label></div>
+      <div><label>Max price from (₦)<input id="fMax" type="number" min="0" value="${esc(f.maxPrice)}" placeholder="e.g. 50000"></label></div>
+      <div><label>Min rating<select id="fRate"><option value="">Any rating</option>${[4,4.5,4.8].map(r=>`<option value="${r}" ${String(f.minRating)===String(r)?'selected':''}>${r}★ & up</option>`).join('')}</select></label></div>
+      <div><label>Sort<select id="fSort"><option value="recommended" ${f.sort==='recommended'?'selected':''}>Recommended</option><option value="rating" ${f.sort==='rating'?'selected':''}>Highest rated</option><option value="price-low" ${f.sort==='price-low'?'selected':''}>Price: low to high</option><option value="price-high" ${f.sort==='price-high'?'selected':''}>Price: high to low</option></select></label></div>
+    </div>
+    <div class="togglerow">
+      <button type="button" class="tgl ${f.verifiedOnly?'on':''}" onclick="toggleFilter('verifiedOnly')">${I('shield')} Verified only</button>
+      <button type="button" class="tgl ${f.availOnly?'on':''}" onclick="toggleFilter('availOnly')">${I('clock')} Available soon</button>
+      <button type="button" class="tgl" onclick="S.f={q:'',cat:'',city:'',area:'',maxPrice:'',minRating:'',verifiedOnly:false,availOnly:false,sort:'recommended'};draw()">Clear all</button>
+    </div>
+    <button class="go" style="margin-top:0">Search providers</button>
+    <p class="muted sm" style="margin-top:.6rem">Not sure what you need? <button type="button" class="link" onclick="go('ai')">Describe it to the AI assistant</button> instead.</p>
+  </form>
+  <div id="searchResults">${skeleton(3)}</div>`;
+}
+function toggleFilter(k){ S.f[k]=!S.f[k]; draw(); }
+function applyFilters(){ S.f={q:$('fQ').value.trim(), cat:$('fCat').value, city:$('fCity').value, area:$('fArea').value, maxPrice:$('fMax').value, minRating:$('fRate').value, verifiedOnly:S.f.verifiedOnly, availOnly:S.f.availOnly, sort:$('fSort').value}; draw(); }
+async function loadSearch(){
+  const el=$('searchResults'); if(!el) return;
+  let list=await api.searchProviders(S.f);
+  if(S.f.availOnly) list=list.filter(p=>!/next (week|month)/i.test(p.avail));
+  if(!list.length){ el.innerHTML=`<div class="card"><h3>No providers match those filters yet</h3><p class="muted">Try widening your area or budget — or let the AI assistant suggest alternatives. New providers join every week in Lagos and Abuja.</p><div class="row"><button class="btn" onclick="go('ai')">${I('spark')} Ask the AI assistant</button><button class="btn line" onclick="S.f={q:'',cat:'',city:'',area:'',maxPrice:'',minRating:'',verifiedOnly:false,availOnly:false,sort:'recommended'};draw()">Clear filters</button></div></div>`; return; }
+  el.innerHTML=`<p class="muted"><b>${list.length}</b> provider${list.length===1?'':'s'} found</p><div class="pgrid">${list.map(providerCard).join('')}</div>`;
+  const io=window.__io; if(io) document.querySelectorAll('#searchResults .reveal').forEach(x=>io.observe(x));
+}
+/* ================= 9. DETAIL / REQUEST / PAY / ENGAGE ================= */
+function vDetail(){
+  const p=providerById(S.arg)||PROVIDERS[0];
+  const saved=S.detailSaved[p.id];
+  return `${backTo('search','Back to results')}${msg()}
+  <div class="card" style="padding:0;overflow:hidden"><div class="cover" style="background:${avGrad(p)};height:150px;font-size:1.3rem">${vChip(p)}<span>${esc(p.business)}</span></div>
+  <div style="padding:1.2rem">
+    <div class="row between"><div class="row"><span class="avatar" style="background:${avGrad(p)}">${esc(initials(p.name))}</span><div><h1 style="margin:0;font-size:1.6rem">${esc(p.name)}</h1><div class="muted">${esc(p.service)} · ${esc(p.area)} · ${p.years} years</div></div></div>
+    <button class="btn line sm" onclick="shareProfile('${sid(p.id)}')">${I('share')} Share</button></div>
+    <p style="margin-top:.8rem"><span class="stars">${stars(p.rating)}</span> <b>${p.rating}</b> · ${p.reviews} reviews · ${p.jobs} jobs completed</p>
+    <p>${esc(p.bio)}</p>
+    <div class="row"><span class="chip">${I('clock')} ${esc(p.avail)}</span><span class="chip">${I('pin')} ${esc(p.area)}</span><span class="chip grey">${p.type==='artisan'?'Artisan':'Digital freelancer'}</span></div>
+    <hr><h3>Services & indicative pricing</h3>
+    ${p.services.map(s=>`<div class="row between" style="padding:.45rem 0;border-bottom:1px solid var(--line)"><span>${esc(s[0])}</span><b class="price">${naira(s[1])}</b></div>`).join('')}
+    <p class="muted sm">Final price is agreed with the provider before payment. Nothing is charged yet.</p>
+    <div class="row" style="margin-top:.8rem">
+      <button class="btn" onclick="startRequest('${sid(p.id)}')">${I('chat')} Request this provider</button>
+      <button class="btn gold" onclick="S.f={q:'${esc(p.service)}',cat:'${sid(p.cat)}',city:'',area:'',maxPrice:'',minRating:'',verifiedOnly:true,availOnly:false,sort:'recommended'};go('search')">${I('spark')} Find similar</button>
+    </div>
+    ${saved?`<div class="msg ok">${esc(saved)}</div>`:''}
+  </div></div>
+  <div class="togglerow" role="tablist">
+    <button class="tgl ${S.detailTab==='work'?'on':''}" onclick="S.detailTab='work';draw()">Portfolio</button>
+    <button class="tgl ${S.detailTab==='reviews'?'on':''}" onclick="S.detailTab='reviews';draw()">Reviews (${p.reviewList.length})</button>
+    <button class="tgl ${S.detailTab==='about'?'on':''}" onclick="S.detailTab='about';draw()">About & verification</button>
+  </div>
+  <div id="detailTab">${detailTabHTML(p)}</div>`;
+}
+function detailTabHTML(p){
+  if(S.detailTab==='reviews') return `<div class="card"><h3>Client reviews</h3><p class="muted sm">Reviews are tied to completed WhoSabi engagements.</p>${p.reviewList.map(r=>`<div style="padding:.8rem 0;border-bottom:1px solid var(--line)"><span class="stars">${stars(r[2])}</span> <b>${esc(r[1])}</b><div class="muted sm">— ${esc(r[0])}</div></div>`).join('')}<button class="link sm" onclick="reportItem('a review on ${esc(p.business)}')">Report a concern</button></div>`;
+  if(S.detailTab==='about') return `<div class="card"><h3>About ${esc(p.business)}</h3><p>${esc(p.bio)}</p><div class="row">${vChip(p)}<span class="chip grey">${p.years} years offering services</span><span class="chip">${I('pin')} Covers ${esc(p.area)}</span></div><p class="muted sm" style="margin-top:.8rem">Identity verification confirms who the provider is. It is not a guarantee of every service offered — always agree scope, price and timeline in writing before paying.</p></div>`;
+  return `<div class="card"><h3>Previous work</h3><p class="muted sm">Real work samples uploaded by the provider. Clients told us this is the #1 thing they want to see before contacting anyone.</p><div class="pfgrid">${p.portfolio.map(w=>`<div class="pf"><div class="img" style="background:${w.g}">${esc(w.title)}</div><div class="cap"><b>${esc(w.title)}</b>${w.desc?`<div class="muted">${esc(w.desc)}</div>`:''}</div></div>`).join('')}</div></div>`;
+}
+function afterDetail(){}
+function shareProfile(id){
+  const p=providerById(id); const text=`Check out ${p.business} (${p.service}) on WhoSabi — ${p.rating}★ from ${p.reviews} reviews.`;
+  if(navigator.share){ navigator.share({title:p.business+' on WhoSabi', text}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text+' '+location.href.split('#')[0]+'#'+id).then(()=>{S.detailSaved[id]='Profile copied — paste it anywhere to share (WhatsApp works great).'; draw();}); }
+  else { S.detailSaved[id]=text; draw(); }
+}
+function startRequest(id){ S.req={providerId:id, service:providerById(id).service, title:'', desc:'', budget:String(providerById(id).priceFrom), timeline:'', attach:''}; go('request', id); }
+function vRequest(){
+  const p=providerById(S.arg||S.req.providerId)||PROVIDERS[0];
+  return `${backTo('detail','Back to profile','${sid(p.id)}')}<h1>Request ${esc(p.business)}</h1><p class="muted">Agree the details first. You only pay after the provider accepts — and funds are held securely until you confirm completion.</p>${msg()}
+  <form class="card" onsubmit="event.preventDefault();submitRequest('${sid(p.id)}')">
+    ${stepper(['Describe the job','Provider accepts','Pay into escrow','Work done & reviewed'],0)}
+    <label>Service needed<input value="${esc(S.req.service)}" oninput="S.req.service=this.value"></label>
+    <label>Job title<input id="rTitle" required placeholder="e.g. Fix leaking bathroom pipes" oninput="S.req.title=this.value" value="${esc(S.req.title)}"></label>
+    <label>Describe the work<textarea id="rDesc" rows="4" required placeholder="What needs doing, where, any sizes/brands/photos you can describe…" oninput="S.req.desc=this.value">${esc(S.req.desc)}</textarea></label>
+    <div class="grid2">
+      <div><label>Your budget (₦)<input id="rBudget" type="number" min="1000" required value="${esc(S.req.budget)}" oninput="S.req.budget=this.value"><span class="hint">Provider's indicative price: ${naira(p.priceFrom)} ${esc(p.priceUnit)}</span></label></div>
+      <div><label>When do you need it?<input id="rTime" placeholder="e.g. This Saturday, next week…" value="${esc(S.req.timeline)}" oninput="S.req.timeline=this.value"></label></div>
+    </div>
+    <label>Photo or file (optional)<input type="file" accept="image/*,.pdf" onchange="S.req.attach=this.files[0]?this.files[0].name:'';this.nextElementSibling.textContent=this.files[0]?'Attached: '+this.files[0].name+' (demo — not uploaded)':''"><span class="hint"></span></label>
+    <label>Opening message to ${esc(p.name.split(' ')[0])}<textarea id="rMsg" rows="2" placeholder="Hi! Could you help with…?"></textarea></label>
+    <div class="msg info sm">${I('shield')} <b>Safe payment:</b> after the provider accepts, you'll pay through escrow. Your money is only released when you confirm the work is done. In this demo, payments are simulated and labelled TEST MODE.</div>
+    <button class="go" ${S.busy?'disabled':''}>${S.busy?'Sending…':'Send request'}</button>
+  </form>`;
+}
+async function submitRequest(pid){
+  const p=providerById(pid);
+  await run(async()=>{
+    const eng=await api.createEngagement({clientId:S.user.id, providerId:pid, service:S.req.service||p.service, title:S.req.title, desc:S.req.desc, budget:Number(S.req.budget), amount:Number(S.req.budget), timeline:S.req.timeline||'Flexible', attach:S.req.attach, openMsg:$('rMsg')?.value.trim()||undefined});
+    const prov=DB.users.find(u=>u.providerId===pid);
+    if(prov) notify(prov.id, `New request from ${S.user.name}: ${eng.title} (${naira(eng.amount)}).`);
+    S.ok=`Request sent to ${p.business}. They typically respond within a day. Track it under My jobs.`;
+    go('engage', eng.id);
+  });
+}
+function vPay(){
+  const e=DB.engagements.find(x=>x.id===S.arg);
+  if(!e) return emptyCard('Payment not found.','Go to My jobs','myjobs');
+  const p=providerById(e.providerId);
+  const state = e.payState;
+  return `${backTo('engage','Back to job','${sid(e.id)}')}<h1>Payment & escrow</h1>${msg()}
+  <div class="msg warn">${I('alert')} <b>TEST MODE — simulation only.</b> No real money moves in this demo. In production, funds would be held by a licensed payment partner, never by WhoSabi directly (PRD FR9).</div>
+  <div class="card">
+    ${stepper(['Agree scope & price','Pay into escrow','Provider completes work','You confirm → funds released'], state==='released'?3:state==='held'?1:0)}
+    <div class="row between"><span>${esc(e.title)}</span><b class="price">${naira(e.amount)}</b></div>
+    <hr>
+    <div class="row between"><span class="muted">Provider</span><b>${esc(p.business)}</b></div>
+    <div class="row between"><span class="muted">Escrow fee</span><b>₦0 in pilot</b></div>
+    <div class="row between"><span class="muted">You pay today (simulated)</span><b class="price">${naira(e.amount)}</b></div>
+    <hr>
+    ${state==='none'?`<label><input type="checkbox" id="payAgree" onchange="S.pay.agree=this.checked"> I agree the scope, price (${naira(e.amount)}) and timeline above are correct.</label>
+      <button class="go" ${S.busy?'disabled':''} onclick="doPay('${sid(e.id)}')">${S.busy?'Processing (simulated)…':'Pay '+naira(e.amount)+' into escrow (TEST)'}</button>
+      <p class="muted sm">The provider sees “payment held” and starts work. You release funds only after confirming delivery.</p>`
+    :state==='held'?`<div class="msg ok">${I('check')} <b>Payment held in escrow (simulated).</b> Status: held — the provider can see the job is funded. Funds release after you confirm completion.</div>
+      <div class="row"><button class="btn line" onclick="go('engage','${sid(e.id)}')">Track the job</button><button class="btn danger" onclick="cancelEng('${sid(e.id)}','client')">Cancel & request refund (sim)</button></div>`
+    :`<div class="msg ${state==='refunded'?'warn':'ok'}">${state==='refunded'?'Refund processed (simulated).':'Funds released to provider (simulated).'} Thank you for using WhoSabi escrow.</div>
+      <button class="btn" onclick="go('engage','${sid(e.id)}')">Back to job</button>`}
+  </div>
+  <div class="card"><h3>How escrow protects both sides</h3><p class="sm muted">Providers no longer chase payment after finishing work. Clients never pay for work that never arrives. Disputes go to an admin with the full agreement on record.</p></div>`;
+}
+async function doPay(id){
+  if(!S.pay.agree && !$('payAgree')?.checked){ S.error='Please confirm the scope and price first.'; draw(); return; }
+  await run(async()=>{ const e=await api.paySim(id); const p=providerById(e.providerId); const prov=DB.users.find(u=>u.providerId===e.providerId); if(prov) notify(prov.id,`Payment held in escrow for “${e.title}” (TEST MODE). You can start work.${''}`); S.ok='Payment held in escrow (simulated). The provider has been notified.'; go('engage', id); });
+}
+async function cancelEng(id){
+  await run(async()=>{ const e=await api.transition(id,{status:'cancelled', payState: DB.engagements.find(x=>x.id===id).payState==='held'?'refunded':'none'}); S.ok='Engagement cancelled.'+(e.payState==='refunded'?' Escrow refund simulated.':''); go('engage', id); });
+}
+function vEngage(){
+  const e=DB.engagements.find(x=>x.id===S.arg); if(!e) return emptyCard('Job not found.','Go to My jobs','myjobs');
+  const isClient = S.user?.id===e.clientId, isProv = S.user?.providerId===e.providerId;
+  const p=providerById(e.providerId); const [pillCls,pillTxt]=statusPill(e.status);
+  const payLabel = e.payState==='held'?'Held in escrow (TEST)':e.payState==='released'?'Released (sim)':e.payState==='refunded'?'Refunded (sim)':'Not paid yet';
+  return `${backTo(isProv?'pdash':'myjobs', isProv?'Dashboard':'My jobs')}${msg()}
+  <div class="card">
+    <div class="row between"><div><h1 style="font-size:1.5rem;margin:0">${esc(e.title)}</h1><div class="muted sm">${esc(e.service)} · ${esc(e.timeline||'Flexible')} · created ${esc(e.created)}</div></div><span class="chip ${pillCls}">${esc(pillTxt)}</span></div>
+    <p style="margin-top:.8rem">${esc(e.desc)}</p>
+    <div class="row"><span class="chip">Agreed: <b>${naira(e.amount)}</b></span><span class="chip gold">${I('wallet')} ${esc(payLabel)}</span>${e.status==='completed'?'<span class="chip ver">Completed</span>':''}</div>
+    <hr>${statusTimeline(e)}<hr>
+    ${engageActions(e, isClient, isProv)}
+  </div>
+  <div class="card"><h3>Messages</h3>
+    <div class="chatlog" id="chatlog" style="max-height:340px;overflow:auto">${e.thread.map(m=>`<div class="bub ${m.from==='client'?'me':'ai'}">${esc(m.text)}<div class="tiny" style="opacity:.75;margin-top:.2rem">${esc(m.from==='client'?'You (client)':'Provider')} · ${esc(m.at||'')}</div></div>`).join('')}</div>
+    <form class="chatbar" onsubmit="event.preventDefault();sendMsg('${sid(e.id)}')"><input id="msgIn" placeholder="Message ${isProv?'the client':'the provider'}…" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+  </div>
+  ${e.status==='completed' && isClient && !e.reviewed ? reviewCard(e) : ''}
+  ${e.reviewed?reviewCard(e,true):''}
+  <p class="muted sm">Problem with this job? <button class="link" onclick="raiseDispute('${sid(e.id)}')">Raise a dispute</button> · <button class="link" onclick="reportItem('engagement ${sid(e.id)}')">Report a concern</button></p>`;
+}
+function engageActions(e, isClient, isProv){
+  if(e.status==='cancelled'||e.status==='disputed') return '';
+  let h='';
+  if(isProv && e.status==='submitted') h+=`<button class="btn" onclick="provRespond('${sid(e.id)}',true)">Accept job</button> <button class="btn line" onclick="provRespond('${sid(e.id)}',false)">Decline</button> <span class="muted sm">Accepting next shows the client the escrow payment step.</span>`;
+  if(isClient && e.status==='accepted' && e.payState==='none') h+=`<button class="btn" onclick="go('paynow','${sid(e.id)}')">${I('wallet')} Pay ${naira(e.amount)} into escrow (TEST)</button>`;
+  if(isProv && (e.payState==='held') && (e.status==='accepted'||e.status==='in_progress')) h+=`<button class="btn" onclick="provComplete('${sid(e.id)}')">${I('check')} Mark work complete</button> <span class="muted sm">The client then confirms or disputes.</span>`;
+  if(isClient && e.status==='awaiting_confirmation') h+=`<button class="btn" onclick="clientConfirm('${sid(e.id)}')">${I('check')} Confirm completion & release funds</button> <button class="btn line" onclick="raiseDispute('${sid(e.id)}')">Service not as agreed</button>`;
+  if(isClient && e.status==='accepted' && e.payState==='held') h+=`<span class="muted sm">Payment is held. You'll confirm completion when the provider marks the work done.</span>`;
+  if(isProv && e.status==='awaiting_confirmation') h+=`<span class="muted sm">Waiting for the client to confirm completion.</span>`;
+  return h?`<div class="row">${h}</div>`:'';
+}
+function reviewCard(e, done=false){
+  if(done) return `<div class="card"><h3>Your review</h3><span class="stars">${stars(e.reviewStars||5)}</span><p style="margin-top:.4rem">“${esc(e.reviewText||'')}”</p><p class="muted sm">Reviews only appear after a completed engagement.</p></div>`;
+  return `<div class="card"><h3>Rate this provider</h3>
+    <div class="row" id="starRow">${[1,2,3,4,5].map(n=>`<button type="button" class="tgl ${S.review.stars>=n?'on':''}" onclick="S.review.stars=${n};draw()" aria-label="${n} stars">${n} ★</button>`).join('')}</div>
+    <label>What was the experience like?<textarea id="revText" rows="3" placeholder="Quality, communication, timeliness…">${esc(S.review.text)}</textarea></label>
+    <button class="go" onclick="submitReview('${sid(e.id)}')" ${S.busy?'disabled':''}>Submit review</button></div>`;
+}
+async function provRespond(id, accept){
+  await run(async()=>{ if(accept){ await api.transition(id,{status:'accepted'}); S.ok='Job accepted. The client can now pay into escrow.'; } else { await api.transition(id,{status:'cancelled'}); S.ok='Job declined. The client has been notified.'; } go('engage',id); });
+}
+async function provComplete(id){
+  await run(async()=>{ await api.transition(id,{status:'awaiting_confirmation'}); S.ok='Marked complete. Waiting for the client to confirm before funds release.'; go('engage',id); });
+}
+async function clientConfirm(id){
+  await run(async()=>{
+    const e=await api.release(id);
+    // FR13: first paid completion by a referred client → credit referrer once
+    const client=DB.users.find(u=>u.id===e.clientId);
+    if(client && client.referredBy && !e._rewardDone){
+      const ref=DB.users.find(u=>u.id===client.referredBy);
+      const already=DB.engagements.some(x=>x.clientId===client.id && x.id!==id && x.status==='completed');
+      if(ref && !already){ ref.credits=(ref.credits||0)+REFERRAL_NGN; const rec=ref.referrals.find(r=>r.name===client.name); if(rec){rec.status='Qualified — ₦500 credit earned'; rec.credit=REFERRAL_NGN;} e._rewardDone=true; notify(ref.id,`You earned ₦500 service credit — ${client.name} completed their first paid job.`); }
+    }
+    save(); S.ok='Completion confirmed. Funds released to the provider (simulated). You can now leave a review.';
+    go('engage',id);
+  });
+}
+async function submitReview(id){
+  S.review.text=$('revText')?.value||'';
+  if(!S.review.stars){ S.error='Please choose a star rating first.'; draw(); return; }
+  await run(async()=>{ const e=DB.engagements.find(x=>x.id===id); e.reviewed=true; e.reviewStars=S.review.stars; e.reviewText=S.review.text; const p=providerById(e.providerId); if(p){ p.rating=Math.round(((p.rating*p.reviews)+S.review.stars)/(p.reviews+1)*10)/10; p.reviews+=1; } save(); S.review={stars:0,text:''}; S.ok='Review submitted. Thank you — it helps the next client choose with confidence.'; go('engage',id); });
+}
+async function raiseDispute(id){
+  await run(async()=>{ await api.transition(id,{status:'disputed'}); S.ok='Dispute raised. An admin will review the agreement, messages and payment record. Escrow funds stay held meanwhile.'; notify('u-admin',`Dispute raised on engagement ${id}.`); go('engage',id); });
+}
+async function sendMsg(id){
+  const txt=$('msgIn').value.trim(); if(!txt) return;
+  await run(async()=>{ const e=DB.engagements.find(x=>x.id===id); const fromProv = S.user?.providerId===e.providerId; e.thread.push({from:fromProv?'provider':'client', text:txt, at:'Just now'}); save(); const otherId = fromProv?e.clientId:(DB.users.find(u=>u.providerId===e.providerId)?.id); if(otherId) notify(otherId, `New message on “${e.title}”.`); draw(); });
+}
+function reportItem(what){ S.info='Thanks — this has been flagged for admin review ('+what+').'; draw(); window.scrollTo(0,0); }
+/* ================= 10. AI ASSISTANT ================= */
+function vAI(){
+  return `${backTo('home','Home')}<h1>${I('spark')} WhoSabi Assistant</h1><p class="muted">Describe what you need in your own words. I only recommend real providers from this platform — I never invent names, prices, ratings or availability.</p>${msg()}
+  <div class="card">
+    <div class="chatlog" id="chatlog" style="max-height:52vh;overflow:auto" aria-live="polite"></div>
+    <div class="quickrow" id="aiQuick"></div>
+    <form class="chatbar" onsubmit="event.preventDefault();aiSend()">
+      <input id="aiIn" placeholder="e.g. I need a plumber in Lekki this week, budget around 30000…" autocomplete="off" aria-label="Describe what you need">
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <p class="muted sm">Demo assistant grounded in sample provider data. It cannot approve verification, release escrow funds, or decide disputes — those stay with admins and you.</p>
+  </div>`;
+}
+function aiBoot(){
+  if(S.chat.length) { renderAI(); return; }
+  S.chat=[{role:'ai', text:'Hello'+(S.user?' '+esc(S.user.name.split(' ')[0]):'')+'! I can help you find the right person. Tell me what you need — for example “wedding dress tailor in Surulere” or “fix a leaking pipe in Abuja”.', quicks:['I need a tailor in Lagos','Fix kitchen sockets in Lekki','Braids at home in Yaba','UI designer for my startup']}];
+  renderAI();
+}
+function renderAI(){
+  const log=$('chatlog'); if(!log) return;
+  log.innerHTML=S.chat.map(m=>{
+    if(m.role==='typing') return `<div class="bub ai"><span class="typing"><i></i><i></i><i></i></span> Searching real provider records…</div>`;
+    const recs = m.recs && m.recs.length ? `<div class="rec">${m.recs.map(p=>`<button class="rec-card" onclick="go('detail','${sid(p.id)}')"><span class="avatar sm" style="background:${avGrad(p)}">${esc(initials(p.name))}</span><span style="flex:1"><b>${esc(p.business)}</b><br><span class="muted sm">${esc(p.service)} · ${esc(p.area)} · <span class="stars">${stars(p.rating)}</span> ${p.rating} (${p.reviews}) · from ${naira(p.priceFrom)}</span><br>${p.verified==='Verified'?'<span class="chip ver sm">Verified ID</span>':'<span class="chip pend sm">Verification pending</span>'}</span><span aria-hidden="true">→</span></button>`).join('')}</div>` : '';
+    return `<div class="bub ${m.role==='user'?'me':'ai'}">${esc(m.text)}${recs}</div>`;
+  }).join('');
+  const q=$('aiQuick'); const last=[...S.chat].reverse().find(m=>m.quicks);
+  q.innerHTML = last ? last.quicks.map(x=>`<button class="tgl" onclick="aiAsk('${esc(x).replace(/'/g,"\\'")}')">${esc(x)}</button>`).join('') : '';
+  log.scrollTop=log.scrollHeight;
+}
+function aiAsk(t){ const inp=$('aiIn'); if(inp) inp.value=t; aiSend(); }
+async function aiSend(){
+  const inp=$('aiIn'); const text=(inp?.value||'').trim(); if(!text||S.busy) return; inp.value='';
+  S.chat.push({role:'user', text}); S.chat.push({role:'typing'}); renderAI(); S.busy=true;
+  const parsed=parseNeed(text);
+  try{
+    // ask one clarifier at a time if essentials missing
+    if(!parsed.cat && !/tailor|plumb|hair|electric|paint|carpent|makeup|mechanic|clean|design|develop|market|content|data/i.test(text)){
+      await wait(500); S.chat.pop(); S.chat.push({role:'ai', text:'I want to point you to the right specialist. Which of these is closest to what you need?', quicks:['A tailor / fashion designer','Electrical work','Plumbing','Hair or barbing','Cleaning','Web or design work']}); renderAI(); S.busy=false; return;
+    }
+    if(parsed.cat && !parsed.city && !/remote|online/i.test(text)){
+      await wait(450); S.chat.pop(); S.chat.push({role:'ai', text:`Got it — ${parsed.catLabel}. Are you in Lagos or Abuja?`, quicks:['Lagos','Abuja','Remote / online'], ctx:parsed}); renderAI(); S.busy=false; return;
+    }
+    await aiResults(parsed);
+  }catch(e){ S.chat=S.chat.filter(m=>m.role!=='typing'); S.chat.push({role:'ai', text:'Something went wrong searching. Please try again, or browse Search — and if you still need help, I can connect you to human support.'}); renderAI(); }
+  S.busy=false;
+}
+async function aiResults(parsed){
+  const list=await api.aiRecommend(parsed);
+  S.chat=S.chat.filter(m=>m.role!=='typing');
+  if(!list.length){
+    S.chat.push({role:'ai', text:`I checked current provider records${parsed.catLabel?' for '+parsed.catLabel:''}${parsed.city?' in '+parsed.city:''} and found no match${parsed.budget?' within ₦'+Number(parsed.budget).toLocaleString('en-NG'):''}. I won't invent a provider. Try a wider area or budget — or tell me a simpler description.`, quicks:['Show all in Lagos','Show all verified','Browse categories']});
+  } else {
+    const top=list.slice(0,3);
+    S.chat.push({role:'ai', text:`Here ${top.length===1?'is a match':'are matches'} based on real platform records${parsed.catLabel?' for '+parsed.catLabel:''}${parsed.area?' near '+parsed.area:''}. Tap a profile to see portfolio, reviews and pricing, then send a request:`, recs:top, quicks:['Show more options','Only verified ones','Change location']});
+    S.aiCtx={...parsed, listIds:list.map(p=>p.id)};
+  }
+  renderAI();
+}
+/* ================= 11. CLIENT JOBS / PROVIDER DASHBOARD ================= */
+function engRow(e){
+  const p=providerById(e.providerId); const [c,t]=statusPill(e.status);
+  const other = S.user?.providerId===e.providerId ? (DB.users.find(u=>u.id===e.clientId)?.name||'Client') : (p.business+' — '+p.name);
+  return `<button class="lrow" onclick="go('engage','${sid(e.id)}')"><span class="avatar sm" style="background:${avGrad(p)}">${esc(initials(p.name))}</span><span style="flex:1"><b>${esc(e.title)}</b><br><span class="muted sm">${esc(other)} · ${naira(e.amount)} · ${esc(e.timeline||'Flexible')} · ${esc(e.created)}</span></span><span class="chip ${c}">${esc(t)}</span></button>`;
+}
+function vMyJobs(){
+  const mine=DB.engagements.filter(e=>e.clientId===S.user.id);
+  return `${backTo('home','Home')}<h1>My jobs</h1><p class="muted">Track requests, escrow payments and reviews in one place.</p>${msg()}
+  ${mine.length? mine.map(engRow).join('') : emptyCard('No jobs yet. Search for a provider and send your first request.','Find a provider','search')}
+  <div class="card"><h3>Need a hand?</h3><p class="muted sm">Message the provider from the job screen, or raise a dispute if something isn't as agreed — funds stay held while we review.</p><button class="btn line" onclick="go('ai')">${I('spark')} Ask the assistant</button></div>`;
+}
+function vPDash(){
+  const pid=S.user.providerId; const mine=DB.engagements.filter(e=>e.providerId===pid);
+  const held=mine.filter(e=>e.payState==='held').reduce((a,e)=>a+Number(e.amount||0),0);
+  const released=mine.filter(e=>e.payState==='released').reduce((a,e)=>a+Number(e.amount||0),0);
+  const incoming=mine.filter(e=>e.status==='submitted');
+  const active=mine.filter(e=>['accepted','in_progress','awaiting_confirmation'].includes(e.status));
+  const prov = pid?providerById(pid):null;
+  const tab=S.dashTab;
+  let body='';
+  if(tab==='requests') body = incoming.length? incoming.map(engRow).join('') : `<div class="card"><p class="muted">No new requests right now. Make sure your profile, portfolio and availability are up to date — clients decide from your work samples and reviews.</p><button class="btn" onclick="go('onboarding')">Improve my profile</button></div>`;
+  else if(tab==='active') body = active.length? active.map(engRow).join('') : `<div class="card"><p class="muted">No active engagements. Accepted jobs will appear here.</p></div>`;
+  else if(tab==='earnings') body = `<div class="card"><h3>Earnings ledger (simulated payments)</h3><p class="muted sm">Pending, held, released and withdrawn funds are shown separately — never mixed.</p>
+    ${[['Held in escrow (in progress)',held],['Released to you (completed)',released],['Withdrawn',0]].map(r=>`<div class="row between" style="padding:.6rem 0;border-bottom:1px solid var(--line)"><span>${r[0]}</span><b>${naira(r[1])}</b></div>`).join('')}
+    <hr><h4>Transactions</h4>${mine.length? mine.map(e=>`<div class="row between" style="padding:.4rem 0"><span>${esc(e.title)} <span class="muted sm">(${esc(e.payState)})</span></span><b>${naira(e.amount)}</b></div>`).join('') : '<p class="muted sm">No transactions yet.</p>'}
+    <p class="muted sm">Payouts in production go through the payment partner after client confirmation.</p></div>`;
+  else body = `<div class="card"><h3>All engagements</h3>${mine.length? mine.map(engRow).join(''):'<p class="muted">Nothing here yet.</p>'}</div>`;
+  return `${backTo('home','Home')}<h1>Provider dashboard</h1><p class="muted">${esc(S.user.name)} ${prov?('· '+esc(prov.business)+' · '+esc(prov.service)):''}</p>${msg()}
+  <div class="kpis">
+    <div class="kpi"><span class="muted sm">New requests</span><b>${incoming.length}</b></div>
+    <div class="kpi"><span class="muted sm">Active jobs</span><b>${active.length}</b></div>
+    <div class="kpi"><span class="muted sm">Held in escrow (sim)</span><b>${naira(held)}</b></div>
+    <div class="kpi"><span class="muted sm">Released (sim)</span><b>${naira(released)}</b></div>
+  </div>
+  <div class="togglerow"><button class="tgl ${tab==='requests'?'on':''}" onclick="S.dashTab='requests';draw()">Requests (${incoming.length})</button><button class="tgl ${tab==='active'?'on':''}" onclick="S.dashTab='active';draw()">Active (${active.length})</button><button class="tgl ${tab==='earnings'?'on':''}" onclick="S.dashTab='earnings';draw()">Earnings</button><button class="tgl ${tab==='all'?'on':''}" onclick="S.dashTab='all';draw()">All jobs</button></div>
+  ${body}
+  <div class="card"><div class="row between"><span><b>${I('user')} Profile & portfolio</b><div class="muted sm">Keep availability, prices and work samples current — stale info loses jobs.</div></span><button class="btn sm" onclick="go('onboarding')">Manage</button></div></div>`;
+}
+/* ================= 12. ONBOARDING + AI PROFILE BUILDER ================= */
+function vOnboarding(){
+  const o=S.onb;
+  const isProvider = S.user?.role==='provider';
+  const steps=['Category','Profile details','Work samples','AI polish & review','Verify identity','Publish'];
+  let h='';
+  if(o.step===0){
+    h=`<h3>1 · Choose your category</h3><p class="muted">Your category shapes your profile fields and portfolio. MVP supports two categories only.</p>
+    <div class="grid2">
+      <button class="cat" onclick="S.onb.cat='artisan';S.onb.step=1;draw()"><span class="ci">${I('hammer')}</span><b>Artisan</b><span>Electrician, plumber, tailor, hairstylist, painter, mechanic…</span></button>
+      <button class="cat" onclick="S.onb.cat='freelancer';S.onb.step=1;draw()"><span class="ci">${I('code')}</span><b>Digital Freelancer</b><span>Designer, developer, marketer, analyst, creator…</span></button>
+    </div>${o.cat?`<p class="muted sm">Selected: <b>${esc(o.cat)}</b></p>`:''}`;
+  } else if(o.step===1){
+    const f=o.fields;
+    h=`<h3>2 · Profile details</h3><p class="muted">Write in your own words — rough notes are fine. The AI step will help you polish them, and nothing publishes without your approval.</p>
+    <label>Business name<input id="obBiz" value="${esc(f.business||'')}" placeholder="e.g. Adaeze Tailoring Studio" oninput="S.onb.fields.business=this.value"></label>
+    <label>Your name<input id="obName" value="${esc(f.name||S.user.name)}" oninput="S.onb.fields.name=this.value"></label>
+    <label>Main service<input id="obSvc" value="${esc(f.service||'')}" placeholder="${o.cat==='artisan'?'e.g. Tailoring & Fashion design':'e.g. UI/UX Design'}" oninput="S.onb.fields.service=this.value"></label>
+    <label>What do you do? (rough notes OK)<textarea id="obNotes" rows="4" placeholder="e.g. I sew dresses and aso ebi outfits in Surulere. 9 years experience. Fittings included, delivery in 5 days." oninput="S.onb.fields.notes=this.value">${esc(f.notes||'')}</textarea></label>
+    <div class="grid2">
+      <div><label>Area<select id="obArea"><option value="">Choose area</option>${AREAS.map(a=>`<option ${f.area===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label></div>
+      <div><label>Indicative price from (₦)<input id="obPrice" type="number" value="${esc(f.price||'')}" placeholder="e.g. 25000" oninput="S.onb.fields.price=this.value"></label></div>
+    </div>
+    <label>Years of experience<input id="obYears" type="number" min="0" value="${esc(f.years||'')}" oninput="S.onb.fields.years=this.value"></label>
+    <div class="row"><button class="btn line" onclick="S.onb.fields.area=$('obArea').value;S.onb.step=0;draw()">Back</button><button class="btn" onclick="onbNextDetails()">Continue ${I('arrow')}</button></div>`;
+  } else if(o.step===2){
+    h=`<h3>3 · Work samples</h3><p class="muted">Clients look at past work before anything else. Add photos with short captions — on mobile we compress images and show progress so uploads survive weak networks.</p>
+    <label>Add a work sample photo<input type="file" accept="image/*" multiple onchange="onbFiles(this)"><span class="hint" id="upHint">Demo: files are previewed locally, not uploaded.</span></label>
+    <div class="pfgrid" id="pfPrev">${o.portfolio.map((w,i)=>`<div class="pf"><div class="img" style="background:${w.g||GRADS[i%GRADS.length]}">${esc(w.title)}</div><div class="cap"><input value="${esc(w.title)}" oninput="S.onb.portfolio[${i}].title=this.value" aria-label="Caption"><button class="link sm" onclick="S.onb.portfolio.splice(${i},1);draw()">Remove</button></div></div>`).join('')||'<p class="muted">No samples yet — add at least one before publishing (you can also continue and add later).</p>'}</div>
+    <div class="row" style="margin-top:1rem"><button class="btn line" onclick="S.onb.step=1;draw()">Back</button><button class="btn" onclick="S.onb.step=3;draw()">Continue to AI polish ${I('arrow')}</button></div>`;
+  } else if(o.step===3){
+    const draft=o.ai;
+    h=`<h3>4 · AI Profile Builder</h3><p class="muted">The AI only rephrases what you supplied. It will not invent skills, experience or prices, and <b>nothing publishes until you approve it</b>.</p>
+    ${draft?`<div class="card" style="background:var(--soft)"><h4>Draft bio</h4><p>${esc(draft.bio)}</p><h4>Draft services</h4>${draft.services.map(s=>`<div style="padding:.4rem 0;border-bottom:1px solid var(--line)"><b>${esc(s.title)}</b><div class="muted sm">${esc(s.desc)}</div></div>`).join('')}</div>
+      <label>Edit the bio before approving<textarea id="aiBioEdit" rows="4">${esc(draft.bio)}</textarea></label>
+      <div class="row"><button class="btn gold" onclick="approveAI()">${I('check')} Approve & use this draft</button><button class="btn line" onclick="regenAI()" ${S.busy?'disabled':''}>${S.busy?'Writing…':'Regenerate from my notes'}</button></div>
+      ${o.approved?'<div class="msg ok">Approved draft saved. You can still edit it on the next step before publishing.</div>':''}`
+    :`<div class="card"><p>Ready when you are. We'll turn your notes into a professional bio and service list.</p><button class="btn gold" onclick="genAI()" ${S.busy?'disabled':''}>${S.busy?'Writing (simulated AI)…':I('spark')+' Generate my draft'}</button></div>`}
+    <div class="row" style="margin-top:1rem"><button class="btn line" onclick="S.onb.step=2;draw()">Back</button><button class="btn" ${o.ai&&o.approved?'':'disabled title="Generate and approve a draft first (or skip below)"'} onclick="S.onb.step=4;draw()">Continue ${I('arrow')}</button><button class="link" onclick="S.onb.ai=null;S.onb.approved=false;S.onb.step=4;draw()">Skip AI — I'll write it myself</button></div>`;
+  } else if(o.step===4){
+    const f=o.fields;
+    h=`<h3>5 · Verify your identity</h3><p class="muted">A verified badge helps clients trust you — 84.5% of professionals told us reviews/recommendations matter, and verification backs that up. We only collect what admins need to review you.</p>
+    <label>ID type<select id="obIdType"><option value="national_id" ${o.idType==='national_id'?'selected':''}>National ID</option><option value="passport" ${o.idType==='passport'?'selected':''}>Passport</option><option value="drivers_license" ${o.idType==='drivers_license'?'selected':''}>Driver's licence</option></select></label>
+    <label>Full name on the ID<input id="obIdName" value="${esc(o.idName)}" placeholder="Must match the document" oninput="S.onb.idName=this.value"></label>
+    <label>Upload ID photo<input type="file" accept="image/*,.pdf" onchange="S.onb.idFile=this.files[0]?this.files[0].name:'';this.nextElementSibling.textContent=this.files[0]?'Selected: '+this.files[0].name+' (demo — not uploaded; needs Backend + Cybersecurity rules)':''"><span class="hint"></span></label>
+    <div class="msg info sm">Identity verification confirms who you are. It is not presented as proof that every service you offer is certified.</div>
+    <div class="row"><button class="btn line" onclick="S.onb.step=3;draw()">Back</button><button class="btn" onclick="submitVerify()">Submit for review</button><button class="link" onclick="S.onb.step=5;draw()">Verify later</button></div>`;
+  } else {
+    const f=o.fields, draft=o.ai;
+    const bio = o.approved && $('aiBioEdit') ? $('aiBioEdit').value : (o.finalBio || draft?.bio || f.notes || '—');
+    h=`<h3>6 · Review & publish</h3><p class="muted">This is exactly what clients will see. Edit anything before publishing.</p>
+    <div class="card" style="background:var(--soft)"><h4>${esc(f.business||S.user.name)}</h4><div class="muted sm">${esc(f.service||'')} · ${esc(f.area||'')} · ${o.cat==='artisan'?'Artisan':'Digital freelancer'}</div>
+    <label>Public bio<textarea id="finalBio" rows="4">${esc(bio)}</textarea></label>
+    ${draft&&o.approved?`<h4>Approved services</h4>${draft.services.map(s=>`<div>${esc(s.title)} — <span class="muted">${esc(s.desc)}</span></div>`).join('')}`:'<p class="muted sm">Manual profile: your notes above become the public description.</p>'}</div>
+    <div class="row"><button class="btn line" onclick="S.onb.step=4;draw()">Back</button><button class="btn" onclick="publishProfile()" ${S.busy?'disabled':''}>${S.busy?'Publishing…':'Publish profile'}</button></div>`;
+  }
+  return `${backTo(isProvider?'pdash':'home', isProvider?'Dashboard':'Home')}<h1>${isProvider?'Manage your profile':'Become a provider'}</h1>
+  <p class="muted">Demo onboarding: details save locally in this browser. Production uploads/verification need Backend + Cybersecurity sign-off.</p>${msg()}
+  <div class="card">${stepper(steps,o.step)}${!isProvider&&o.step===0?`<div class="msg info sm">You're browsing as a client. To sell services, create a provider account or use the demo Provider login (adaeze@who.test).</div><div class="row"><button class="btn" onclick="demoLogin('provider')">Continue as demo provider</button></div><hr>`:''}${h}</div>`;
+}
+function onbNextDetails(){
+  S.onb.fields.area=$('obArea')?.value||S.onb.fields.area;
+  if(!$('obBiz').value.trim()||!$('obSvc').value.trim()){ S.error='Add a business name and your main service to continue.'; draw(); return; }
+  S.onb.step=2; draw();
+}
+function onbFiles(input){
+  const files=[...(input.files||[])].slice(0,6);
+  files.forEach((f,i)=>{ S.onb.portfolio.push({title:f.name.replace(/\.[^.]+$/,'').slice(0,40)||('Work sample '+(S.onb.portfolio.length+1)), g:GRADS[(S.onb.portfolio.length+i)%GRADS.length]}); });
+  draw();
+}
+async function genAI(){
+  const f=S.onb.fields;
+  await run(async()=>{
+    const notes=f.notes||'';
+    const local=aiDraftFromText(notes);
+    const input={business:f.business,name:f.name,services:f.service,experience:f.years?f.years+' years':'',location:f.area,price:f.price,captions:S.onb.portfolio.map(w=>w.title)};
+    const remote=await api.aiProfileDraft({...input, captions:S.onb.portfolio.map(w=>w.title)});
+    // Merge: prefer local paraphrase when notes are rich; never fabricate beyond supplied text.
+    S.onb.ai = local && notes.trim().split(/\s+/).length>8 ? {...local, captions:remote.captions} : remote;
+    S.ok='Draft generated from your words only. Please review, edit, and approve before it can publish.';
+  });
+}
+async function regenAI(){ S.onb.ai=null; S.onb.approved=false; await genAI(); }
+function approveAI(){ const t=$('aiBioEdit')?.value; if(t&&S.onb.ai) S.onb.ai.bio=t; S.onb.approved=true; S.onb.finalBio=S.onb.ai?.bio||''; draw(); }
+async function submitVerify(){
+  S.onb.idType=$('obIdType')?.value||'national_id'; S.onb.idName=$('obIdName')?.value||'';
+  if(!S.onb.idName.trim()){ S.error='Enter the full name on your ID.'; draw(); return; }
+  await run(async()=>{
+    const pid=S.user.providerId||'p-adaeze'; const p=providerById(pid); if(p) p.verified='Pending';
+    DB.verifyQueue.unshift({id:uid('v'), providerId:pid, name:S.user.name, docType:($('obIdType').selectedOptions[0]?.text||'National ID'), status:'Pending'}); save();
+    S.ok='Submitted for admin review. Status “Pending” will show until approved.'; S.onb.step=5; draw();
+  });
+}
+async function publishProfile(){
+  const bio=$('finalBio')?.value.trim()||'';
+  await run(async()=>{
+    await wait(400);
+    const f=S.onb.fields;
+    DB.myProfile={business:f.business||S.user.name, service:f.service, area:f.area, price:f.price, years:f.years, cat:S.onb.cat, bio, portfolio:S.onb.portfolio, aiApproved:S.onb.approved, published:new Date().toISOString().slice(0,10)};
+    const p=S.user.providerId?providerById(S.user.providerId):null;
+    if(p){ if(bio) p.bio=bio; if(S.onb.portfolio.length) p.portfolio=S.onb.portfolio.map(w=>({title:w.title,desc:'Your uploaded work sample',g:w.g})); if(f.price) p.priceFrom=Number(f.price); }
+    save(); S.ok='Profile published (demo). Clients can now discover you in search.';
+    go(p?'detail':'pdash', p?p.id:'');
+  });
+}
+/* ================= 13. REWARDS / NOTIFS / ADMIN ================= */
+function vRewards(){
+  const u=S.user; const refs=u.referrals||[];
+  const link=`${location.origin}${location.pathname}?ref=${encodeURIComponent(u.refCode||'')}`;
+  return `${backTo(u.role==='provider'?'pdash':'home','Home')}<h1>${I('gift')} Rewards & referrals</h1><p class="muted">Clients earn <b>₦500 service credit</b> when someone they invite completes their first paid job. Credits pay for future services — they can't be withdrawn as cash.</p>${msg()}
+  <div class="kpis">
+    <div class="kpi"><span class="muted sm">Available credit</span><b>${naira(u.credits||0)}</b></div>
+    <div class="kpi"><span class="muted sm">Pending (awaiting first paid job)</span><b>${refs.filter(r=>r.status.startsWith('Registered')).length}</b></div>
+    <div class="kpi"><span class="muted sm">People invited</span><b>${refs.length}</b></div>
+    <div class="kpi"><span class="muted sm">Qualified referrals</span><b>${refs.filter(r=>r.status.startsWith('Qualified')).length}</b></div>
+  </div>
+  <div class="card"><h3>Your invite</h3>
+    <label>Referral code<input readonly value="${esc(u.refCode||'—')}" onclick="this.select()"></label>
+    <label>Invite link<input readonly value="${esc(link)}" onclick="this.select()"></label>
+    <div class="row"><button class="btn sm" onclick="copyText('${esc(u.refCode||'')}')">${I('share')} Copy code</button><button class="btn line sm" onclick="copyText('${esc(link)}')">Copy link</button></div>
+    <p class="muted sm">Share on WhatsApp, Instagram or in person. Registration alone earns nothing — the ₦500 credit lands after your friend's first paid job completes in escrow.</p></div>
+  <div class="card"><h3>Referral history</h3>
+    ${refs.length? refs.map(r=>`<div class="row between" style="padding:.6rem 0;border-bottom:1px solid var(--line)"><span><b>${esc(r.name)}</b><div class="muted sm">${esc(r.date||'')} · ${esc(r.status)}</div></span>${r.credit?`<span class="chip ver">+${naira(r.credit)}</span>`:'<span class="chip pend">Pending</span>'}</div>`).join('') : '<p class="muted">No referrals yet. Invite a friend to earn your first ₦500 credit.</p>'}
+  </div>
+  <div class="card"><h3>Apply credit to a job</h3><p class="muted sm">Available balance: <b>${naira(u.credits||0)}</b> (simulated). At payment ${u.credits>0?'we\'ll apply up to your balance in TEST MODE.':'earn a credit first, then it applies automatically at checkout.'}</p>
+  ${u.credits>0?`<button class="btn line sm" onclick="applyCredit()">Apply ${naira(Math.min(u.credits,REFERRAL_NGN))} to my next payment (demo)</button><span id="creditMsg"></span>`:''}
+  <hr><p class="muted sm">Rules: clients only · one reward per referred client · no cash withdrawal · duplicate/self referrals excluded · amount configurable by admin.</p></div>`;
+}
+function copyText(t){ if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{S.ok='Copied: '+t; draw();}); else { S.info=t; draw(); } }
+async function applyCredit(){ await run(async()=>{ const u=S.user; u.credits=Math.max(0,(u.credits||0)-REFERRAL_NGN); save(); S.ok=`Applied ₦500 credit (simulated). Remaining balance ${naira(u.credits)}. In production this nets off at escrow checkout.`; }); }
+function vNotifs(){
+  const mine=DB.notifs.filter(n=>n.userId===S.user.id);
+  return `${backTo('home','Home')}<h1>Notifications</h1>${msg()}
+  ${mine.length?`<button class="btn line sm" onclick="markAllRead()" style="margin-bottom:.8rem">Mark all read</button>`+mine.map(n=>`<div class="card" style="opacity:${n.read?.65:1}"><div class="row between"><span>${esc(n.text)}</span><span class="muted sm">${esc(n.at)}</span></div>${n.read?'':'<span class="chip gold sm">New</span>'}</div>`).join('') : emptyCard('No notifications yet. Requests, payments and rewards will appear here.','Find a provider','search')}`;
+}
+function markAllRead(){ DB.notifs.forEach(n=>{ if(n.userId===S.user.id) n.read=true; }); save(); draw(); }
+function vAdmin(){
+  const tab=S.adminTab;
+  let body='';
+  const pend=DB.verifyQueue.filter(v=>v.status==='Pending');
+  if(tab==='verify'){
+    body = pend.length? pend.map(v=>{ const p=providerById(v.providerId); return `<div class="card"><div class="row between"><span><b>${esc(v.name)}</b> <span class="muted sm">${esc(p?p.service:'')} · ${esc(v.docType)}</span></span><span class="chip pend">${esc(v.status)}</span></div><div class="row" style="margin-top:.6rem"><button class="btn sm" onclick="verifyDecision('${sid(v.id)}',true)">Approve</button><button class="btn line sm" onclick="verifyDecision('${sid(v.id)}',false)">Reject / request changes</button></div></div>`; }).join('') : '<div class="card"><p class="muted">Verification queue is clear. New submissions will appear here.</p></div>';
+  } else if(tab==='users'){
+    body=`<div class="card">${DB.users.map(u=>`<div class="row between" style="padding:.5rem 0;border-bottom:1px solid var(--line)"><span><b>${esc(u.name)}</b> <span class="muted sm">${esc(u.email)} · ${esc(u.role)}${u.refCode?' · ref '+esc(u.refCode):''}</span></span><span class="chip ${u.role==='admin'?'gold':'grey'}">${esc(u.role)}</span></div>`).join('')}</div>`;
+  } else if(tab==='ops'){
+    const disputed=DB.engagements.filter(e=>e.status==='disputed');
+    body=`<div class="card"><h3>Disputes & reports</h3>${disputed.length? disputed.map(e=>`<div class="row between" style="padding:.5rem 0;border-bottom:1px solid var(--line)"><span>Dispute on “${esc(e.title)}” (${naira(e.amount)}, ${esc(e.payState)})</span><button class="btn sm line" onclick="go('engage','${sid(e.id)}')">Review</button></div>`).join(''):'<p class="muted sm">No open disputes.</p>'}
+    <hr>${DB.reports.map(r=>`<div class="row between" style="padding:.4rem 0"><span>${esc(r.target)} <span class="muted sm">by ${esc(r.by)}</span></span><span class="chip pend">${esc(r.status)}</span></div>`).join('')||'<p class="muted sm">No reports.</p>'}</div>
+    <div class="card"><h3>All engagements (${DB.engagements.length})</h3>${DB.engagements.map(e=>`<div class="row between" style="padding:.4rem 0;border-bottom:1px solid var(--line)"><span>${esc(e.title)} <span class="muted sm">· ${esc(e.status)} · ${esc(e.payState)}</span></span><b>${naira(e.amount)}</b></div>`).join('')}</div>`;
+  } else {
+    body=`<div class="card"><h3>Referral oversight</h3><p class="muted sm">Reward: ₦${REFERRAL_NGN} per qualifying first paid job (configurable). Watch for self-referrals and duplicates.</p>
+    ${DB.users.filter(u=>u.role==='client').map(u=>`<div style="padding:.6rem 0;border-bottom:1px solid var(--line)"><b>${esc(u.name)}</b> <span class="muted sm">code ${esc(u.refCode||'—')} · credit ${naira(u.credits||0)}</span>${(u.referrals||[]).map(r=>`<div class="muted sm" style="margin-left:1rem">↳ ${esc(r.name)} — ${esc(r.status)}</div>`).join('')}</div>`).join('')}</div>`;
+  }
+  return `${backTo('home','Home')}<h1>${I('shield')} Admin operations</h1><p class="muted">Essential moderation only — verification, users, disputes and referral oversight. Restricted to authorised admins.</p>${msg()}
+  <div class="kpis">
+    <div class="kpi"><span class="muted sm">Pending verifications</span><b>${pend.length}</b></div>
+    <div class="kpi"><span class="muted sm">Providers</span><b>${PROVIDERS.length} sample</b></div>
+    <div class="kpi"><span class="muted sm">Open disputes</span><b>${DB.engagements.filter(e=>e.status==='disputed').length}</b></div>
+    <div class="kpi"><span class="muted sm">Users</span><b>${DB.users.length}</b></div>
+  </div>
+  <div class="togglerow"><button class="tgl ${tab==='verify'?'on':''}" onclick="S.adminTab='verify';draw()">Verifications (${pend.length})</button><button class="tgl ${tab==='users'?'on':''}" onclick="S.adminTab='users';draw()">Users</button><button class="tgl ${tab==='ops'?'on':''}" onclick="S.adminTab='ops';draw()">Disputes & jobs</button><button class="tgl ${tab==='refs'?'on':''}" onclick="S.adminTab='refs';draw()">Referrals</button></div>
+  ${body}`;
+}
+async function verifyDecision(id, approve){
+  await run(async()=>{
+    const v=DB.verifyQueue.find(x=>x.id===id); if(!v) return;
+    v.status=approve?'Verified':'Rejected';
+    const p=providerById(v.providerId); if(p) p.verified=approve?'Verified':'Rejected';
+    const u=DB.users.find(x=>x.providerId===v.providerId); if(u){ u.verified=v.status; notify(u.id, approve?'Your identity verification was approved. The Verified badge is now on your profile.':'Your verification needs changes — please resubmit clearer ID.'); }
+    save(); S.ok=approve?`Verified ${v.name}. Badge is now visible on their profile.`:`Sent back to ${v.name} for changes.`; draw();
+  });
+}
+/* ================= 14. BOOT ================= */
+// deep-link: ?ref=CODE prefill on auth; #providerId opens detail
+(function boot(){
+  const params=new URLSearchParams(location.search);
+  if(params.get('ref')){ S.mode='up'; setTimeout(()=>{ const el=$('aRef'); if(el) el.value=params.get('ref').toUpperCase(); },50); }
+  if(location.hash){ const id=sid(location.hash.slice(1)); if(providerById(id)){ S.view='detail'; S.arg=id; } }
+  draw();
+})();
+window.addEventListener('beforeunload', save);
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+function resetDemo(){ if(confirm('Reset all demo data (jobs, credits, verifications) back to the starting state?')){ localStorage.removeItem(STORE_KEY); sessionStorage.removeItem('whosabi_sess'); location.reload(); } }
+</script>
+</body>
+</html>

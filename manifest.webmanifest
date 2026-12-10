@@ -1,0 +1,18 @@
+{
+  "name": "WhoSabi — Find the right skill",
+  "short_name": "WhoSabi",
+  "description": "AI-powered service marketplace connecting clients with trusted artisans and digital freelancers in Lagos and Abuja.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#0b5d4e",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='48' fill='%230b5d4e'/%3E%3Cpath d='M36 78l18 54 18-36 12 24 18-42 38 0' fill='none' stroke='%23f5c04e' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
