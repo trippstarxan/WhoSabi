@@ -1,0 +1,51 @@
+import { useEffect, type ComponentType } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Splash } from './screens/Splash';
+import { Welcome } from './screens/Welcome';
+import { SignUp } from './screens/SignUp';
+import { VerifyPhone } from './screens/VerifyPhone';
+import { Login } from './screens/Login';
+import { ForgotPassword } from './screens/ForgotPassword';
+import { VerifyRecovery } from './screens/VerifyRecovery';
+import { ResetPassword } from './screens/ResetPassword';
+import { Home } from './screens/Home';
+import { Sabi } from './screens/Sabi';
+import { ProviderProfile } from './screens/ProviderProfile';
+import { Toaster } from './lib/toast';
+
+const ROUTES: Array<{ path: string; element: ComponentType }> = [
+  { path: '/', element: Splash },
+  { path: '/welcome', element: Welcome },
+  { path: '/signup', element: SignUp },
+  { path: '/verify-phone', element: VerifyPhone },
+  { path: '/login', element: Login },
+  { path: '/forgot-password', element: ForgotPassword },
+  { path: '/verify-recovery', element: VerifyRecovery },
+  { path: '/reset-password', element: ResetPassword },
+  { path: '/home', element: Home },
+  { path: '/sabi', element: Sabi },
+  { path: '/provider/:id', element: ProviderProfile },
+];
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
+  return null;
+}
+
+export default function App() {
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        {ROUTES.map(({ path, element: Screen }) => (
+          <Route key={path} path={path} element={<Screen />} />
+        ))}
+        <Route path="*" element={<Navigate to="/home" replace />} />
+      </Routes>
+      <Toaster />
+    </>
+  );
+}
