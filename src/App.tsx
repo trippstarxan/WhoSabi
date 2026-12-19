@@ -11,6 +11,9 @@ import { ResetPassword } from './screens/ResetPassword';
 import { Home } from './screens/Home';
 import { Sabi } from './screens/Sabi';
 import { ProviderProfile } from './screens/ProviderProfile';
+import { RequestService } from './screens/RequestService';
+import { RequestDetails } from './screens/RequestDetails';
+import { Payment } from './screens/Payment';
 import { Toaster } from './lib/toast';
 
 const ROUTES: Array<{ path: string; element: ComponentType }> = [
@@ -25,6 +28,9 @@ const ROUTES: Array<{ path: string; element: ComponentType }> = [
   { path: '/home', element: Home },
   { path: '/sabi', element: Sabi },
   { path: '/provider/:id', element: ProviderProfile },
+  { path: '/provider/:id/request', element: RequestService },
+  { path: '/requests/:id', element: RequestDetails },
+  { path: '/requests/:id/pay', element: Payment },
 ];
 
 function ScrollToTop() {

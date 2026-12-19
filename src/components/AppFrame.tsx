@@ -49,7 +49,21 @@ export function AppFrame({ children }: { children: ReactNode }) {
             {jobs.map((job) => (
               <li
                 key={job.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  setPanel(null);
+                  navigate(`/requests/${job.id}`);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setPanel(null);
+                    navigate(`/requests/${job.id}`);
+                  }
+                }}
                 style={{
+                  cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -73,7 +87,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
                   ) : null}
                 </span>
                 <span className="chip" style={{ color: 'var(--warning)', background: 'var(--warning-bg)', boxShadow: 'none' }}>
-                  Requested
+                  {job.status === 'agreed' ? 'Agreed' : 'Requested'}
                 </span>
               </li>
             ))}

@@ -1,0 +1,518 @@
+/* ==========================================================================
+   Service request, request details & messages, payment & escrow (10a, 10b, 11)
+   Uses the existing tokens only.
+   ========================================================================== */
+
+.req-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.req {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: calc(10px + env(safe-area-inset-top)) var(--gutter) 32px;
+}
+
+.req__head {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  height: 56px;
+  margin: 0 -8px;
+}
+
+.req__title {
+  text-align: center;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.req__back-cta {
+  margin-top: 24px;
+}
+
+/* Provider banner (10a) ---------------------------------------------------- */
+
+.req__who {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.req__who img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  flex: 0 0 auto;
+  background: var(--surface);
+}
+
+.req__who-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.req__who-trade {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-600);
+}
+
+.req__who-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-600);
+}
+
+.req__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-full);
+  background: var(--success);
+}
+
+/* Form (10a) --------------------------------------------------------------- */
+
+.req__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.req__form .field__control > svg {
+  flex: 0 0 auto;
+  color: var(--ink-600);
+  pointer-events: none;
+}
+
+.req__area {
+  align-items: flex-start;
+  height: auto;
+  padding: 14px 16px;
+}
+
+.req__area textarea {
+  height: auto;
+  min-height: 120px;
+  resize: none;
+  font-family: inherit;
+}
+
+.req__naira {
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--ink-600);
+}
+
+.req__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.req__chip {
+  height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  background: transparent;
+}
+
+.req__upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 124px;
+  padding: 24px 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-600);
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: box-shadow var(--fast) var(--ease);
+}
+
+.req__upload:hover {
+  background: var(--n-100);
+}
+
+.req__upload:focus-within {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.req__file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.req__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.req__thumb {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.req__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.req__thumb-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* Sticky action bar -------------------------------------------------------- */
+
+.req__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  box-shadow: inset 0 1px 0 var(--line);
+}
+
+.req__footer-inner {
+  max-width: var(--content);
+  margin: 0 auto;
+}
+
+.req__caption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ink-600);
+}
+
+/* Status banner & summary (10b) -------------------------------------------- */
+
+.req__status {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.req__status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: var(--r-full);
+  color: var(--ink-600);
+  box-shadow: inset 0 0 0 1.5px var(--ink-600);
+}
+
+.req__status-icon--done {
+  color: var(--success);
+  box-shadow: inset 0 0 0 1.5px var(--success);
+}
+
+.req__status-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.req__status-sub {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ink-600);
+}
+
+.req__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.req__card--pad {
+  gap: 0;
+  padding: 24px 20px;
+  margin-top: 24px;
+}
+
+.req__label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--n-500);
+}
+
+.req__card--pad .req__label {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-600);
+}
+
+.req__label--gap {
+  margin-top: 20px;
+}
+
+.req__value {
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.req__photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.req__photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.req__h2 {
+  margin-top: 28px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.req__h2--gap {
+  margin-top: 32px;
+}
+
+/* Messages (10b) ----------------------------------------------------------- */
+
+.req__thread {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 16px 12px 12px;
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.req__msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.req__msg--me {
+  flex-direction: row-reverse;
+}
+
+.req__av {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.req__av--me {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.req__bubblewrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  max-width: 82%;
+}
+
+.req__msg--me .req__bubblewrap {
+  align-items: flex-end;
+}
+
+.req__bubble {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.req__time {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--n-500);
+}
+
+.req__composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.req__composer:focus-within {
+  box-shadow: inset 0 0 0 2px var(--primary);
+  background: var(--surface);
+}
+
+.req__composer input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.req__composer input::placeholder {
+  color: var(--ink-600);
+}
+
+/* Payment & escrow (11) ---------------------------------------------------- */
+
+.req__lead {
+  margin-top: 12px;
+}
+
+.req__sub {
+  margin-top: 4px;
+}
+
+.req__amount {
+  margin-top: 2px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.req__note {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-600);
+}
+
+.req__divider {
+  height: 1px;
+  margin: 20px 0;
+  border: 0;
+  background: var(--line);
+}
+
+.req__method {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 20px;
+  text-align: left;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow var(--fast) var(--ease);
+}
+
+.req__method[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.req__method strong {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.req__method-sub {
+  display: block;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ink-600);
+}
+
+@media (min-width: 768px) {
+  .req,
+  .req__footer-inner {
+    max-width: 560px;
+  }
+
+  .req {
+    padding-top: 24px;
+  }
+}

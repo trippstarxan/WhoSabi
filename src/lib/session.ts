@@ -46,6 +46,13 @@ export function firstName(name: string | undefined, fallback = 'Danjuma') {
 
 /* Jobs -------------------------------------------------------------------- */
 
+export interface ThreadMessage {
+  id: string;
+  from: 'client' | 'provider';
+  text: string;
+  at: string;
+}
+
 export interface Job {
   id: string;
   providerId: string;
@@ -54,8 +61,14 @@ export interface Job {
   rate: string;
   date: string;
   note: string;
-  status: 'requested' | 'accepted' | 'completed';
+  status: 'requested' | 'agreed' | 'accepted' | 'completed';
   createdAt: string;
+  location?: string;
+  /** Agreed budget in naira. */
+  budget?: number;
+  /** Small JPEG data URLs of the photos the client attached. */
+  attachments?: string[];
+  messages?: ThreadMessage[];
 }
 
 const JOBS_KEY = 'whosabi.jobs';
@@ -84,4 +97,22 @@ export function addJob(job: Omit<Job, 'id' | 'createdAt' | 'status'>): Job {
     /* ignore */
   }
   return entry;
+}
+
+export function getJob(id: string): Job | undefined {
+  return listJobs().find((job) => job.id === id);
+}
+
+export function updateJob(id: string, patch: Partial<Omit<Job, 'id'>>): Job | undefined {
+  const jobs = listJobs();
+  const index = jobs.findIndex((job) => job.id === id);
+  if (index === -1) return undefined;
+  const next: Job = { ...jobs[index], ...patch };
+  jobs[index] = next;
+  try {
+    localStorage.setItem(JOBS_KEY, JSON.stringify(jobs));
+  } catch {
+    /* ignore */
+  }
+  return next;
 }

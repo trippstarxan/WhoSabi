@@ -4,10 +4,8 @@ import { AppFrame } from '../components/AppFrame';
 import { Icon } from '../components/Icons';
 import { Sheet } from '../components/Sheet';
 import { btnClass } from '../components/Button';
-import { TextField } from '../components/Fields';
 import { getProvider } from '../data/providers';
-import { tomorrowISO, useDocumentTitle } from '../lib/hooks';
-import { addJob } from '../lib/session';
+import { useDocumentTitle } from '../lib/hooks';
 import { toast } from '../lib/toast';
 
 export function ProviderProfile() {
@@ -16,11 +14,7 @@ export function ProviderProfile() {
   const provider = getProvider(id);
   useDocumentTitle(provider ? provider.name : 'Provider');
 
-  const [requestOpen, setRequestOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [service, setService] = useState(provider?.services?.[0]?.title ?? 'Custom job');
-  const [date, setDate] = useState(tomorrowISO());
-  const [note, setNote] = useState('');
 
   if (!provider) {
     return (
@@ -54,19 +48,7 @@ export function ProviderProfile() {
     }
   };
 
-  const sendRequest = () => {
-    addJob({
-      providerId: provider.id,
-      providerName: provider.name,
-      service,
-      rate: provider.rateLabel,
-      date,
-      note: note.trim(),
-    });
-    setRequestOpen(false);
-    setNote('');
-    toast(`Request sent to ${provider.name}`);
-  };
+  const goRequest = () => navigate(`/provider/${provider.id}/request`);
 
   const services = provider.services ?? [
     {
@@ -91,7 +73,7 @@ export function ProviderProfile() {
       <button
         type="button"
         className={btnClass('primary', { size: 'lg', block: true })}
-        onClick={() => setRequestOpen(true)}
+        onClick={goRequest}
       >
         Request service
       </button>
@@ -193,7 +175,7 @@ export function ProviderProfile() {
               <button
                 type="button"
                 className={btnClass('primary', { size: 'lg', block: true })}
-                onClick={() => setRequestOpen(true)}
+                onClick={goRequest}
               >
                 Request service
               </button>
@@ -203,66 +185,6 @@ export function ProviderProfile() {
           {aside}
         </div>
       </div>
-
-      <Sheet open={requestOpen} onClose={() => setRequestOpen(false)} title="Request a service">
-        <p style={{ marginBottom: 16 }}>
-          Send {provider.name} the job details. Nothing is charged until you agree the scope and
-          confirm the work.
-        </p>
-
-        <div className="field">
-          <label className="field__label" htmlFor="service">
-            Service
-          </label>
-          <div className="field__control">
-            <select
-              id="service"
-              className="field__input"
-              value={service}
-              onChange={(event) => setService(event.target.value)}
-            >
-              {services.map((item) => (
-                <option key={item.title} value={item.title}>
-                  {item.title} — {item.rate}
-                </option>
-              ))}
-              <option value="Custom job">Something else</option>
-            </select>
-          </div>
-        </div>
-
-        <div style={{ marginTop: 16 }}>
-          <TextField
-            label="Preferred date"
-            type="date"
-            value={date}
-            min={tomorrowISO()}
-            onChange={(event) => setDate(event.target.value)}
-          />
-        </div>
-
-        <div style={{ marginTop: 16 }}>
-          <label className="field__label" htmlFor="note">
-            What do you need done?
-          </label>
-          <div className="field__control" style={{ height: 'auto', padding: 12 }}>
-            <textarea
-              id="note"
-              className="field__input"
-              rows={3}
-              placeholder="Describe the job, the space or the brief"
-              value={note}
-              onChange={(event) => setNote(event.target.value)}
-            />
-          </div>
-        </div>
-
-        <div className="sheet__footer">
-          <button type="button" className={btnClass('primary', { size: 'lg', block: true })} onClick={sendRequest}>
-            Send request
-          </button>
-        </div>
-      </Sheet>
 
       <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} title="Profile options">
         <div className="sheet__footer">
