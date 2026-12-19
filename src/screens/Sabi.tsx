@@ -7,6 +7,7 @@ import { matchProviders, type Provider } from '../data/providers';
 import { useDocumentTitle } from '../lib/hooks';
 import { firstName, getSession } from '../lib/session';
 import { toast } from '../lib/toast';
+import { chatWithSabi } from '../lib/api';
 
 interface Message {
   id: string;
@@ -109,12 +110,14 @@ export function Sabi() {
     setPending(true);
     scrollToEnd();
 
-    window.setTimeout(() => {
-      const reply = buildReply(text);
-      setMessages((prev) => [...prev, { id: nextId(), role: 'sabi', ...reply }]);
-      setPending(false);
-      scrollToEnd();
-    }, 1100);
+    chatWithSabi(text)
+      .then((answer) => (answer ? { text: answer, chips: FOLLOW_UP_CHIPS } : buildReply(text)))
+      .catch(() => buildReply(text))
+      .then((reply) => {
+        setMessages((prev) => [...prev, { id: nextId(), role: 'sabi', ...reply }]);
+        setPending(false);
+        scrollToEnd();
+      });
   };
 
   useEffect(() => {
