@@ -69,7 +69,7 @@ export function Home() {
                   onChange={setQuery}
                   label="Search for a service or skill"
                   onSubmit={(value) =>
-                    navigate(`/sabi?q=${encodeURIComponent(value || 'Find me a pro')}`)
+                    navigate(`/search?q=${encodeURIComponent(value.trim())}&location=${place}`)
                   }
                 />
               </div>
@@ -115,7 +115,7 @@ export function Home() {
                   <Link
                     className="catcard"
                     key={category.id}
-                    to={`/sabi?q=${encodeURIComponent(category.query)}`}
+                    to={`/search?category=${category.id === 'artisans' ? 'artisan' : 'digital'}&location=${place}`}
                   >
                     <img src={category.image} alt="" loading="lazy" />
                     <span className="catcard__label">{category.label}</span>
@@ -139,7 +139,7 @@ export function Home() {
           <div className="home__aside">
             <div className="home__head section-head">
               <h2 className="t-h4">Crowd favorites</h2>
-              <Link className="section-head__link" to="/sabi?q=Show%20me%20the%20most%20popular%20pros">
+              <Link className="section-head__link" to="/search?sort=rating">
                 See all
                 <Icon name="arrowRight" size={12} />
               </Link>

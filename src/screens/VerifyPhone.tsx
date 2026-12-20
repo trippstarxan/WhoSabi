@@ -39,7 +39,7 @@ export function VerifyPhone() {
     };
     setSession(session);
     toast('Phone number verified');
-    navigate('/home', { replace: true });
+    navigate(session.role === 'provider' ? '/join/category' : '/home', { replace: true });
   };
 
   return (

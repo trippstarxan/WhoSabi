@@ -10,6 +10,23 @@ import { toast } from '../lib/toast';
 
 const newId = () => `m_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 
+function banner(job: Job, first: string) {
+  switch (job.status) {
+    case 'agreed':
+      return { title: 'Project scope agreed', sub: 'Your project is ready for payment', done: true };
+    case 'paid':
+      return { title: 'Payment held securely', sub: `${first} can start. Funds are released when you confirm the work is done`, done: true };
+    case 'awaiting_confirmation':
+      return { title: `${first} says the job is done`, sub: 'Confirm completion in My Jobs to release the funds', done: true };
+    case 'completed':
+      return { title: 'Job completed', sub: 'Funds were released to the provider', done: true };
+    case 'disputed':
+      return { title: 'Dispute under review', sub: 'A WhoSabi administrator is reviewing this job', done: false };
+    default:
+      return { title: `Waiting for ${first}`, sub: 'Agree the scope and price in messages to unlock payment', done: false };
+  }
+}
+
 /** 10b — Request Details & Messages */
 export function RequestDetails() {
   const { id = '' } = useParams();
@@ -52,7 +69,8 @@ export function RequestDetails() {
   const provider = getProvider(job.providerId);
   const providerFirst = firstName(job.providerName, job.providerName);
   const clientInitial = (getSession()?.name ?? 'D').trim().charAt(0).toUpperCase() || 'D';
-  const agreed = job.status === 'agreed';
+  const canPay = job.status === 'agreed' && Boolean(job.budget);
+  const status = banner(job, providerFirst);
   const messages = job.messages ?? [];
 
   const send = () => {
@@ -103,14 +121,12 @@ export function RequestDetails() {
         </header>
 
         <div className="req__status" role="status">
-          <span className={`req__status-icon${agreed ? ' req__status-icon--done' : ''}`} aria-hidden="true">
-            <Icon name={agreed ? 'check' : 'chatCircleDots'} size={agreed ? 14 : 16} />
+          <span className={`req__status-icon${status.done ? ' req__status-icon--done' : ''}`} aria-hidden="true">
+            <Icon name={status.done ? 'check' : 'chatCircleDots'} size={status.done ? 14 : 16} />
           </span>
           <div>
-            <p className="req__status-title">{agreed ? 'Project scope agreed' : `Waiting for ${providerFirst}`}</p>
-            <p className="req__status-sub">
-              {agreed ? 'Your project is ready for payment' : 'Agree the scope and price in messages to unlock payment'}
-            </p>
+            <p className="req__status-title">{status.title}</p>
+            <p className="req__status-sub">{status.sub}</p>
           </div>
         </div>
 
@@ -204,17 +220,29 @@ export function RequestDetails() {
 
       <div className="req__footer">
         <div className="req__footer-inner">
-          <button
-            type="button"
-            className={btnClass('primary', { size: 'lg', block: true })}
-            disabled={!agreed}
-            onClick={() => navigate(`/requests/${job.id}/pay`)}
-          >
-            Proceed to payment
-          </button>
-          <p className="req__caption">
-            {agreed ? 'Payment is held securely until the work is done.' : 'You can pay once the scope is agreed.'}
-          </p>
+          {job.status === 'requested' || canPay ? (
+            <>
+              <button
+                type="button"
+                className={btnClass('primary', { size: 'lg', block: true })}
+                disabled={!canPay}
+                onClick={() => navigate(`/requests/${job.id}/pay`)}
+              >
+                Proceed to payment
+              </button>
+              <p className="req__caption">
+                {canPay
+                  ? 'Payment is held securely until the work is done.'
+                  : job.status === 'agreed'
+                    ? 'This older request has no agreed amount. Send a new request to pay.'
+                    : 'You can pay once the scope is agreed.'}
+              </p>
+            </>
+          ) : (
+            <Link className={btnClass('primary', { size: 'lg', block: true })} to="/jobs">
+              Track this job in My Jobs
+            </Link>
+          )}
         </div>
       </div>
     </div>

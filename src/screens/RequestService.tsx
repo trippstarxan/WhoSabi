@@ -139,10 +139,6 @@ export function RequestService() {
               </span>
             </p>
             <p className="req__who-trade">{provider.trade}</p>
-            <p className="req__who-status">
-              <span className="req__dot" aria-hidden="true" />
-              Available
-            </p>
           </div>
         </div>
 

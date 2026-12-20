@@ -31,6 +31,9 @@ export interface Provider {
   portfolio?: string[];
   services?: Service[];
   keywords: string[];
+  /** Only set when the platform knows it. Filters that depend on these stay hidden until it does. */
+  verified?: boolean;
+  availability?: 'today' | 'tomorrow' | 'week';
 }
 
 export const PROVIDERS: Provider[] = [

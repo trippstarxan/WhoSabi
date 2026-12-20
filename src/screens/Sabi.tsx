@@ -8,6 +8,7 @@ import { useDocumentTitle } from '../lib/hooks';
 import { firstName, getSession } from '../lib/session';
 import { toast } from '../lib/toast';
 import { chatWithSabi } from '../lib/api';
+import { SupportSheet } from '../components/SupportSheet';
 
 interface Message {
   id: string;
@@ -68,6 +69,7 @@ export function Sabi() {
   const [pending, setPending] = useState(false);
   const [draft, setDraft] = useState('');
   const [menu, setMenu] = useState(false);
+  const [support, setSupport] = useState(false);
 
   const initial = useMemo<Message[]>(
     () => [
@@ -159,6 +161,13 @@ export function Sabi() {
 
       <div className="sabi__thread" ref={threadRef}>
         <div className="sabi__divider" aria-hidden="true" />
+
+        <p className="sabi__note">
+          I only suggest providers listed on WhoSabi. I can’t verify IDs, release payments or decide disputes.{' '}
+          <button type="button" className="sabi__notelink" onClick={() => setSupport(true)}>
+            Talk to a person
+          </button>
+        </p>
 
         {messages.map((message) => (
           <div key={message.id} style={{ display: 'contents' }}>
@@ -259,8 +268,20 @@ export function Sabi() {
           >
             Start a new conversation
           </button>
+          <button
+            type="button"
+            className="btn btn--outline btn--lg btn--block"
+            onClick={() => {
+              setMenu(false);
+              setSupport(true);
+            }}
+          >
+            Talk to a person
+          </button>
         </div>
       </Sheet>
+
+      <SupportSheet open={support} onClose={() => setSupport(false)} />
     </div>
   );
 }

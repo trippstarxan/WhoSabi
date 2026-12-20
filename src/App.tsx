@@ -14,6 +14,10 @@ import { ProviderProfile } from './screens/ProviderProfile';
 import { RequestService } from './screens/RequestService';
 import { RequestDetails } from './screens/RequestDetails';
 import { Payment } from './screens/Payment';
+import { PaymentSuccess } from './screens/PaymentSuccess';
+import { SearchResults } from './screens/SearchResults';
+import { MyJobs } from './screens/MyJobs';
+import { JoinCategory, JoinId, JoinStatus } from './screens/ProviderSetup';
 import { Toaster } from './lib/toast';
 
 const ROUTES: Array<{ path: string; element: ComponentType }> = [
@@ -31,6 +35,12 @@ const ROUTES: Array<{ path: string; element: ComponentType }> = [
   { path: '/provider/:id/request', element: RequestService },
   { path: '/requests/:id', element: RequestDetails },
   { path: '/requests/:id/pay', element: Payment },
+  { path: '/requests/:id/paid', element: PaymentSuccess },
+  { path: '/search', element: SearchResults },
+  { path: '/jobs', element: MyJobs },
+  { path: '/join/category', element: JoinCategory },
+  { path: '/join/id', element: JoinId },
+  { path: '/join/status', element: JoinStatus },
 ];
 
 function ScrollToTop() {

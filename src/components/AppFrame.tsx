@@ -7,7 +7,7 @@ import { Icon } from './Icons';
 import { clearSession, getSession, listJobs } from '../lib/session';
 import { toast } from '../lib/toast';
 
-type Panel = 'jobs' | 'account' | 'notifications' | null;
+type Panel = 'account' | 'notifications' | null;
 
 export function AppFrame({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
@@ -24,76 +24,16 @@ export function AppFrame({ children }: { children: ReactNode }) {
   return (
     <>
       <AppHeader
-        onJobs={() => setPanel('jobs')}
+        onJobs={() => navigate('/jobs')}
         onAccount={() => setPanel('account')}
         onNotifications={() => setPanel('notifications')}
       />
       {children}
       <BottomNav
-        onJobs={() => setPanel('jobs')}
+        onJobs={() => navigate('/jobs')}
         onAccount={() => setPanel('account')}
         unread={jobs.length > 0}
       />
-
-      <Sheet open={panel === 'jobs'} onClose={() => setPanel(null)} title="My Jobs">
-        {jobs.length === 0 ? (
-          <>
-            <p>No service requests yet.</p>
-            <p>
-              Find a provider you like, send a request, and you’ll be able to track it here from
-              start to finish.
-            </p>
-          </>
-        ) : (
-          <ul style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {jobs.map((job) => (
-              <li
-                key={job.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => {
-                  setPanel(null);
-                  navigate(`/requests/${job.id}`);
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    setPanel(null);
-                    navigate(`/requests/${job.id}`);
-                  }
-                }}
-                style={{
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 12,
-                  padding: 14,
-                  borderRadius: 12,
-                  background: 'var(--bg)',
-                }}
-              >
-                <span>
-                  <strong style={{ display: 'block', color: 'var(--ink)', fontSize: 16 }}>
-                    {job.service}
-                  </strong>
-                  <span style={{ fontSize: 12, color: 'var(--n-500)', display: 'block' }}>
-                    {job.providerName} · {job.date}
-                  </span>
-                  {job.note ? (
-                    <span style={{ fontSize: 12, color: 'var(--ink-600)', display: 'block' }}>
-                      {job.note}
-                    </span>
-                  ) : null}
-                </span>
-                <span className="chip" style={{ color: 'var(--warning)', background: 'var(--warning-bg)', boxShadow: 'none' }}>
-                  {job.status === 'agreed' ? 'Agreed' : 'Requested'}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Sheet>
 
       <Sheet open={panel === 'account'} onClose={() => setPanel(null)} title="Account">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
@@ -126,6 +66,17 @@ export function AppFrame({ children }: { children: ReactNode }) {
             : 'Client account · your requests and payments live here.'}
         </p>
         <div className="sheet__footer">
+          {session?.role === 'provider' ? (
+            <Button
+              variant="outline"
+              onClick={() => {
+                setPanel(null);
+                navigate('/join/status');
+              }}
+            >
+              Verification status
+            </Button>
+          ) : null}
           <Button variant="outline" onClick={logOut}>
             Log out
           </Button>

@@ -53,6 +53,28 @@ export interface ThreadMessage {
   at: string;
 }
 
+export interface JobPayment {
+  reference: string;
+  amount: number;
+  fee: number;
+  total: number;
+  method: string;
+  paidAt: string;
+  /** Always true in this build: no real money moves. */
+  simulated: true;
+}
+
+export interface JobReview {
+  rating: number;
+  text: string;
+  at: string;
+}
+
+export interface JobDispute {
+  reason: string;
+  at: string;
+}
+
 export interface Job {
   id: string;
   providerId: string;
@@ -61,7 +83,7 @@ export interface Job {
   rate: string;
   date: string;
   note: string;
-  status: 'requested' | 'agreed' | 'accepted' | 'completed';
+  status: 'requested' | 'agreed' | 'paid' | 'awaiting_confirmation' | 'completed' | 'disputed' | 'accepted';
   createdAt: string;
   location?: string;
   /** Agreed budget in naira. */
@@ -69,6 +91,10 @@ export interface Job {
   /** Small JPEG data URLs of the photos the client attached. */
   attachments?: string[];
   messages?: ThreadMessage[];
+  /** Set when the (simulated) payment goes through. */
+  payment?: JobPayment;
+  review?: JobReview;
+  dispute?: JobDispute;
 }
 
 const JOBS_KEY = 'whosabi.jobs';
