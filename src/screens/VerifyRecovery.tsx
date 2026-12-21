@@ -6,6 +6,7 @@ import { btnClass } from '../components/Button';
 import { OtpInput } from '../components/OtpInput';
 import { formatCountdown, maskIdentifier, useCountdown, useDocumentTitle } from '../lib/hooks';
 import { toast } from '../lib/toast';
+import { LIVE_AUTH, api, friendlyError, identityFrom } from '../lib/api';
 
 export function VerifyRecovery() {
   useDocumentTitle('Verify your code');
@@ -22,7 +23,7 @@ export function VerifyRecovery() {
       setError('Enter the 6-digit code we sent you');
       return;
     }
-    navigate('/reset-password');
+    navigate('/reset-password', { state: { identifier, code: value.replace(/\D/g, '') } });
   };
 
   return (
@@ -66,6 +67,17 @@ export function VerifyRecovery() {
               <button
                 type="button"
                 onClick={() => {
+                  const identity = identityFrom(identifier);
+                  if (LIVE_AUTH && identity) {
+                    api.auth
+                      .forgotPassword(identity)
+                      .then(() => {
+                        restart();
+                        toast('A new code is on its way');
+                      })
+                      .catch((err) => toast(friendlyError(err, 'Couldn’t send a new code. Try again shortly.')));
+                    return;
+                  }
                   restart();
                   toast('A new code is on its way');
                 }}

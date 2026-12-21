@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AuthShell } from '../components/AuthShell';
 import { Icon } from '../components/Icons';
 import { LogoMark } from '../components/Logo';
@@ -8,6 +8,10 @@ import { PasswordField, TextField } from '../components/Fields';
 import { useDocumentTitle } from '../lib/hooks';
 import { firstName, getSession, setSession } from '../lib/session';
 import { toast } from '../lib/toast';
+import { LIVE_AUTH, api, friendlyError, identityFrom } from '../lib/api';
+import { readAuthResponse, setAccessToken, setRefreshToken } from '../lib/auth';
+import { sessionFromUser } from '../lib/liveAuth';
+import { getProviderSetup } from '../lib/providerSetup';
 
 interface Errors {
   identifier?: string;
@@ -19,9 +23,12 @@ export function Login() {
   const navigate = useNavigate();
   const session = getSession();
 
-  const [identifier, setIdentifier] = useState('');
+  const location = useLocation();
+  const prefill = ((location.state ?? {}) as { email?: string }).email ?? '';
+  const [identifier, setIdentifier] = useState(prefill);
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<Errors>({});
+  const [busy, setBusy] = useState(false);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -30,6 +37,37 @@ export function Login() {
     if (password.length < 8) next.password = 'Please check your password and try again';
     setErrors(next);
     if (Object.keys(next).length) return;
+
+    if (LIVE_AUTH) {
+      // Live mode: real login with the email or phone number on the account.
+      const identity = identityFrom(identifier);
+      if (!identity) {
+        setErrors({ identifier: 'Enter the email or phone number on your account' });
+        return;
+      }
+      setBusy(true);
+      api.auth
+        .login({ identity, password })
+        .then(async (data) => {
+          const tokens = readAuthResponse(data);
+          if (!tokens.accessToken) throw new Error('The login response had no access token');
+          setAccessToken(tokens.accessToken);
+          if (tokens.refreshToken) setRefreshToken(tokens.refreshToken);
+          let profile: unknown = tokens.user ?? data;
+          try {
+            profile = await api.users.me();
+          } catch {
+            /* fall back to the user in the login response */
+          }
+          const live = sessionFromUser(profile, 'email' in identity ? { email: identity.email } : { phone: identity.phone });
+          setSession(live);
+          toast(`Welcome back, ${firstName(live.name)}`);
+          navigate(live.role === 'provider' && !getProviderSetup().submittedAt ? '/join/category' : '/home', { replace: true });
+        })
+        .catch((err) => setErrors({ password: friendlyError(err, 'We couldn’t log you in. Check your details and try again.') }))
+        .finally(() => setBusy(false));
+      return;
+    }
 
     const name = session?.name ?? 'Danjuma';
     setSession({
@@ -84,8 +122,8 @@ export function Login() {
               </p>
             </div>
 
-            <button type="submit" className={btnClass('primary', { size: 'lg', block: true, className: 'login__cta' })}>
-              Log in
+            <button type="submit" disabled={busy} className={btnClass('primary', { size: 'lg', block: true, className: 'login__cta' })}>
+              {busy ? 'Logging in…' : 'Log in'}
             </button>
           </form>
 

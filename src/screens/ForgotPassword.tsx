@@ -5,17 +5,33 @@ import { Icon } from '../components/Icons';
 import { btnClass } from '../components/Button';
 import { TextField } from '../components/Fields';
 import { useDocumentTitle } from '../lib/hooks';
+import { LIVE_AUTH, api, friendlyError, identityFrom } from '../lib/api';
 
 export function ForgotPassword() {
   useDocumentTitle('Forgot your password?');
   const navigate = useNavigate();
   const [identifier, setIdentifier] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!identifier.trim()) {
       setError('Enter the email or phone number on your account');
+      return;
+    }
+    if (LIVE_AUTH) {
+      const identity = identityFrom(identifier);
+      if (!identity) {
+        setError('Enter the email or phone number on your account');
+        return;
+      }
+      setBusy(true);
+      api.auth
+        .forgotPassword(identity)
+        .then(() => navigate('/verify-recovery', { state: { identifier: identifier.trim() } }))
+        .catch((err) => setError(friendlyError(err, 'We couldn’t send a code. Please try again.')))
+        .finally(() => setBusy(false));
       return;
     }
     navigate('/verify-recovery', { state: { identifier: identifier.trim() } });
@@ -47,7 +63,7 @@ export function ForgotPassword() {
               />
             </div>
 
-            <button type="submit" className={btnClass('primary', { size: 'lg', block: true, className: 'reset__cta' })}>
+            <button type="submit" disabled={busy} className={btnClass('primary', { size: 'lg', block: true, className: 'reset__cta' })}>
               Send recovery code
             </button>
           </form>

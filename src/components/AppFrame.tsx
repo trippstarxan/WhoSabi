@@ -6,6 +6,8 @@ import { Button } from './Button';
 import { Icon } from './Icons';
 import { clearSession, getSession, listJobs } from '../lib/session';
 import { toast } from '../lib/toast';
+import { LIVE_AUTH, api } from '../lib/api';
+import { clearTokens } from '../lib/auth';
 
 type Panel = 'account' | null;
 
@@ -16,6 +18,8 @@ export function AppFrame({ children }: { children: ReactNode }) {
   const jobs = listJobs();
 
   const logOut = () => {
+    if (LIVE_AUTH) api.auth.logout().catch(() => undefined);
+    clearTokens();
     clearSession();
     toast('Signed out');
     navigate('/welcome', { replace: true });

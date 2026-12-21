@@ -7,6 +7,8 @@ import { btnClass } from '../components/Button';
 import { PasswordField, PhoneField, TextField } from '../components/Fields';
 import { useDocumentTitle } from '../lib/hooks';
 import { Sheet } from '../components/Sheet';
+import { LIVE_AUTH, OTP_CHANNEL, api, formatPhone, friendlyError } from '../lib/api';
+import { toast } from '../lib/toast';
 
 interface Errors {
   name?: string;
@@ -27,6 +29,7 @@ export function SignUp() {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [legal, setLegal] = useState<'terms' | 'privacy' | null>(null);
+  const [busy, setBusy] = useState(false);
   const formRef = useRef<HTMLFormElement | null>(null);
 
   const validate = (): Errors => {
@@ -47,9 +50,24 @@ export function SignUp() {
       formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"] input`)?.focus();
       return;
     }
-    navigate('/verify-phone', {
-      state: { name: name.trim(), phone, email: email.trim(), role: isProvider ? 'provider' : 'client' },
-    });
+    const role = isProvider ? 'provider' : 'client';
+    const state = { name: name.trim(), phone, email: email.trim(), role } as const;
+
+    if (LIVE_AUTH) {
+      // Live mode: create the account on the backend, which sends a 6-digit code.
+      setBusy(true);
+      api.auth
+        .register({ name: state.name, email: state.email, phone: formatPhone(phone), password, role })
+        .then(() => {
+          toast(`We sent a verification code to your ${OTP_CHANNEL === 'phone' ? 'phone' : 'email'}`);
+          navigate('/verify-otp', { state });
+        })
+        .catch((err) => toast(friendlyError(err, 'We couldn’t create your account. Please try again.')))
+        .finally(() => setBusy(false));
+      return;
+    }
+
+    navigate('/verify-phone', { state });
   };
 
   return (
@@ -125,8 +143,8 @@ export function SignUp() {
               />
             </div>
 
-            <button type="submit" className={btnClass('primary', { size: 'lg', block: true })}>
-              Create account
+            <button type="submit" disabled={busy} className={btnClass('primary', { size: 'lg', block: true })}>
+              {busy ? 'Creating account…' : 'Create account'}
             </button>
           </form>
 

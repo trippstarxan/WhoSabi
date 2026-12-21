@@ -1,15 +1,19 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { AuthShell } from '../components/AuthShell';
 import { Icon } from '../components/Icons';
 import { btnClass } from '../components/Button';
 import { PasswordField } from '../components/Fields';
 import { useDocumentTitle } from '../lib/hooks';
 import { toast } from '../lib/toast';
+import { LIVE_AUTH, api, friendlyError, identityFrom } from '../lib/api';
 
 export function ResetPassword() {
   useDocumentTitle('Choose a new password');
   const navigate = useNavigate();
+  const location = useLocation();
+  const recovery = (location.state ?? {}) as { identifier?: string; code?: string };
+  const [busy, setBusy] = useState(false);
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [errors, setErrors] = useState<{ password?: string; confirm?: string }>({});
@@ -21,6 +25,19 @@ export function ResetPassword() {
     if (confirm !== password) next.confirm = 'Both passwords must match';
     setErrors(next);
     if (Object.keys(next).length) return;
+    const identity = identityFrom(recovery.identifier ?? '');
+    if (LIVE_AUTH && identity) {
+      setBusy(true);
+      api.auth
+        .resetPassword({ identity, otp: recovery.code ?? '', password })
+        .then(() => {
+          toast('Password updated — log in to continue');
+          navigate('/login', { replace: true, state: { email: recovery.identifier } });
+        })
+        .catch((err) => setErrors({ password: friendlyError(err, 'We couldn’t update your password. Check the code and try again.') }))
+        .finally(() => setBusy(false));
+      return;
+    }
     toast('Password updated — log in to continue');
     navigate('/login', { replace: true });
   };
@@ -68,7 +85,7 @@ export function ResetPassword() {
               />
             </div>
 
-            <button type="submit" className={btnClass('primary', { size: 'lg', block: true, className: 'reset__cta--wide' })}>
+            <button type="submit" disabled={busy} className={btnClass('primary', { size: 'lg', block: true, className: 'reset__cta--wide' })}>
               Update password
             </button>
           </form>

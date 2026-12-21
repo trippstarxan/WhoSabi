@@ -4,6 +4,7 @@ import { Splash } from './screens/Splash';
 import { Welcome } from './screens/Welcome';
 import { SignUp } from './screens/SignUp';
 import { VerifyPhone } from './screens/VerifyPhone';
+import { VerifyOtp } from './screens/VerifyOtp';
 import { Login } from './screens/Login';
 import { ForgotPassword } from './screens/ForgotPassword';
 import { VerifyRecovery } from './screens/VerifyRecovery';
@@ -27,6 +28,7 @@ const ROUTES: Array<{ path: string; element: ComponentType }> = [
   { path: '/welcome', element: Welcome },
   { path: '/signup', element: SignUp },
   { path: '/verify-phone', element: VerifyPhone },
+  { path: '/verify-otp', element: VerifyOtp },
   { path: '/login', element: Login },
   { path: '/forgot-password', element: ForgotPassword },
   { path: '/verify-recovery', element: VerifyRecovery },
