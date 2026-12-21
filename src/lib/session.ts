@@ -73,6 +73,10 @@ export interface JobReview {
 export interface JobDispute {
   reason: string;
   at: string;
+  /** Set by an administrator (demo admin area). */
+  resolution?: 'refunded' | 'released';
+  resolvedAt?: string;
+  adminNote?: string;
 }
 
 export interface Job {
@@ -95,6 +99,8 @@ export interface Job {
   payment?: JobPayment;
   review?: JobReview;
   dispute?: JobDispute;
+  /** Set automatically every time the job changes. */
+  updatedAt?: string;
 }
 
 const JOBS_KEY = 'whosabi.jobs';
@@ -133,7 +139,7 @@ export function updateJob(id: string, patch: Partial<Omit<Job, 'id'>>): Job | un
   const jobs = listJobs();
   const index = jobs.findIndex((job) => job.id === id);
   if (index === -1) return undefined;
-  const next: Job = { ...jobs[index], ...patch };
+  const next: Job = { ...jobs[index], ...patch, updatedAt: new Date().toISOString() };
   jobs[index] = next;
   try {
     localStorage.setItem(JOBS_KEY, JSON.stringify(jobs));

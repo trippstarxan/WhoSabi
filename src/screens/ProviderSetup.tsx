@@ -147,11 +147,14 @@ function IdStep() {
     saveProviderSetup({
       idType,
       idName: idName.trim(),
+      providerName: getSession()?.name,
       idLast4: idNumber.trim().slice(-4),
       files,
       status: 'pending',
       submittedAt: new Date().toISOString(),
       reviewerNote: undefined,
+      adminNote: undefined,
+      decidedAt: undefined,
     });
     navigate('/join/status', { replace: true });
   };
@@ -273,11 +276,27 @@ function StatusStep() {
 
   const submitted = new Date(setup.submittedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const needsInfo = setup.status === 'info_required';
+  const verified = setup.status === 'verified';
+  const rejected = setup.status === 'rejected';
 
   return (
     <>
       <StepPage step={4} label="Review" onBack={() => navigate('/home')}>
-        {needsInfo ? (
+        {verified ? (
+          <>
+            <h1 className="t-h2">You’re verified</h1>
+            <p className="t-body muted join__lead">
+              A WhoSabi administrator approved your ID. Clients can now see your verified badge.
+            </p>
+            <p className="t-body join__lead">Next, add your services, rates and portfolio so clients can find and book you.</p>
+          </>
+        ) : rejected ? (
+          <>
+            <h1 className="t-h2">We couldn’t verify this submission</h1>
+            <p className="t-body muted join__lead">{setup.adminNote}</p>
+            <p className="t-body join__lead">You can submit new documents, or contact support if you think this is a mistake.</p>
+          </>
+        ) : needsInfo ? (
           <>
             <h1 className="t-h2">We need a little more</h1>
             <p className="t-body muted join__lead">{setup.reviewerNote}</p>
@@ -347,7 +366,18 @@ function StatusStep() {
 
       <div className="req__footer">
         <div className="req__footer-inner">
-          {needsInfo ? (
+          {rejected ? (
+            <button
+              type="button"
+              className={btnClass('primary', { size: 'lg', block: true })}
+              onClick={() => {
+                saveProviderSetup({ status: 'draft', submittedAt: undefined, adminNote: undefined, decidedAt: undefined });
+                navigate('/join/id', { replace: true });
+              }}
+            >
+              Submit new documents
+            </button>
+          ) : needsInfo ? (
             <button
               type="button"
               className={btnClass('primary', { size: 'lg', block: true })}
@@ -359,6 +389,7 @@ function StatusStep() {
                     submittedAt: new Date().toISOString(),
                     files: { ...setup.files, back: backName },
                     reviewerNote: undefined,
+                    decidedAt: undefined,
                   }),
                 );
                 toast('Resubmitted for review');
@@ -372,7 +403,7 @@ function StatusStep() {
           <button type="button" className="join__later" onClick={() => setSupport(true)}>
             Contact support
           </button>
-          {!needsInfo ? (
+          {setup.status === 'pending' ? (
             <button
               type="button"
               className="join__later join__test"
@@ -381,6 +412,7 @@ function StatusStep() {
                   saveProviderSetup({
                     status: 'info_required',
                     reviewerNote: 'The photo of the back of your ID was unclear. Please upload a sharper one.',
+                    decidedAt: new Date().toISOString(),
                   }),
                 )
               }

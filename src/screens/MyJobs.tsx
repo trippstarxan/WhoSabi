@@ -167,7 +167,7 @@ export function MyJobs() {
                   <article className="jobcard" key={job.id}>
                     <div className="jobcard__top">
                       <h2 className="jobcard__title">{job.service}</h2>
-                      <span className={`jobcard__chip jobcard__chip--${job.status}`}>{CHIP[job.status] ?? 'Requested'}</span>
+                      <span className={`jobcard__chip jobcard__chip--${job.status}`}>{job.status === 'disputed' && job.dispute?.resolution ? 'Resolved' : CHIP[job.status] ?? 'Requested'}</span>
                     </div>
                     <p className="jobcard__meta">
                       {job.providerName}
@@ -206,7 +206,14 @@ export function MyJobs() {
                       )
                     ) : null}
                     {job.status === 'disputed' ? (
-                      <p className="jobcard__msg">A WhoSabi administrator is reviewing your dispute.</p>
+                      <p className="jobcard__msg">
+                        {job.dispute?.resolution === 'refunded'
+                          ? 'Resolved by a WhoSabi administrator: your payment was refunded (test).'
+                          : job.dispute?.resolution === 'released'
+                            ? `Resolved by a WhoSabi administrator: funds were released to ${first} (test).`
+                            : 'A WhoSabi administrator is reviewing your dispute.'}
+                        {job.dispute?.adminNote ? ` Note: ${job.dispute.adminNote}` : ''}
+                      </p>
                     ) : null}
 
                     {step ? (

@@ -79,7 +79,7 @@ export function AppHeader({
             onChange={setQuery}
             label="Search WhoSabi"
             placeholder="Search for a service or skill"
-            onSubmit={(value) => navigate(`/sabi?q=${encodeURIComponent(value || 'Find me a pro')}`)}
+            onSubmit={(value) => navigate(`/search?q=${encodeURIComponent(value.trim())}`)}
           />
         </div>
 

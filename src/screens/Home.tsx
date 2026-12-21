@@ -11,6 +11,7 @@ import { CATEGORIES, getProvider } from '../data/providers';
 import { useDocumentTitle } from '../lib/hooks';
 import { firstName, getSession } from '../lib/session';
 import { toast } from '../lib/toast';
+import { unreadCount } from '../lib/notifications';
 
 const PICKS = ['damilola-oniru', 'amaka-okafor'];
 const FEATURED = 'precious-sani';
@@ -37,9 +38,10 @@ export function Home() {
               type="button"
               className="home__bell"
               aria-label="Notifications"
-              onClick={() => toast('You’re all caught up')}
+              onClick={() => navigate('/notifications')}
             >
               <Icon name="bell" size={24} />
+              {unreadCount() > 0 ? <span className="home__belldot" aria-label="Unread notifications" /> : null}
             </button>
           </div>
 

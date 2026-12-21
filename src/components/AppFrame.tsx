@@ -7,7 +7,7 @@ import { Icon } from './Icons';
 import { clearSession, getSession, listJobs } from '../lib/session';
 import { toast } from '../lib/toast';
 
-type Panel = 'account' | 'notifications' | null;
+type Panel = 'account' | null;
 
 export function AppFrame({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
@@ -26,7 +26,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       <AppHeader
         onJobs={() => navigate('/jobs')}
         onAccount={() => setPanel('account')}
-        onNotifications={() => setPanel('notifications')}
+        onNotifications={() => navigate('/notifications')}
       />
       {children}
       <BottomNav
@@ -77,15 +77,19 @@ export function AppFrame({ children }: { children: ReactNode }) {
               Verification status
             </Button>
           ) : null}
+          <Button
+            variant="outline"
+            onClick={() => {
+              setPanel(null);
+              navigate('/admin');
+            }}
+          >
+            Admin (demo)
+          </Button>
           <Button variant="outline" onClick={logOut}>
             Log out
           </Button>
         </div>
-      </Sheet>
-
-      <Sheet open={panel === 'notifications'} onClose={() => setPanel(null)} title="Notifications">
-        <p>You’re all caught up.</p>
-        <p>Verification updates, request replies and payment confirmations will appear here.</p>
       </Sheet>
     </>
   );

@@ -21,6 +21,13 @@ function banner(job: Job, first: string) {
     case 'completed':
       return { title: 'Job completed', sub: 'Funds were released to the provider', done: true };
     case 'disputed':
+      if (job.dispute?.resolution) {
+        return {
+          title: 'Dispute resolved',
+          sub: job.dispute.resolution === 'refunded' ? 'Your payment was refunded (test)' : `Funds were released to ${first} (test)`,
+          done: true,
+        };
+      }
       return { title: 'Dispute under review', sub: 'A WhoSabi administrator is reviewing this job', done: false };
     default:
       return { title: `Waiting for ${first}`, sub: 'Agree the scope and price in messages to unlock payment', done: false };

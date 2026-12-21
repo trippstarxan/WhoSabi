@@ -17,6 +17,8 @@ import { Payment } from './screens/Payment';
 import { PaymentSuccess } from './screens/PaymentSuccess';
 import { SearchResults } from './screens/SearchResults';
 import { MyJobs } from './screens/MyJobs';
+import { Notifications } from './screens/Notifications';
+import { AdminOverview, AdminVerification, AdminDisputes, AdminRequests, AdminTransactions } from './screens/Admin';
 import { JoinCategory, JoinId, JoinStatus } from './screens/ProviderSetup';
 import { Toaster } from './lib/toast';
 
@@ -38,6 +40,12 @@ const ROUTES: Array<{ path: string; element: ComponentType }> = [
   { path: '/requests/:id/paid', element: PaymentSuccess },
   { path: '/search', element: SearchResults },
   { path: '/jobs', element: MyJobs },
+  { path: '/notifications', element: Notifications },
+  { path: '/admin', element: AdminOverview },
+  { path: '/admin/verification', element: AdminVerification },
+  { path: '/admin/disputes', element: AdminDisputes },
+  { path: '/admin/requests', element: AdminRequests },
+  { path: '/admin/transactions', element: AdminTransactions },
   { path: '/join/category', element: JoinCategory },
   { path: '/join/id', element: JoinId },
   { path: '/join/status', element: JoinStatus },
