@@ -25,7 +25,8 @@ const TIMEOUT_MS = 30000;
 
 /** ASSUMPTIONS: the JSON field names the auth endpoints expect. Confirm with the backend engineer. */
 export const AUTH_FIELDS = {
-  name: 'name',
+  firstName: 'firstName',
+  lastName: 'lastName',
   email: 'email',
   phone: 'phone',
   password: 'password',
@@ -47,6 +48,12 @@ export const AUTH_PATHS = {
   verify: (import.meta.env.VITE_OTP_VERIFY_PATH as string | undefined) || '/api/v1/auth/verify-email',
   resend: (import.meta.env.VITE_OTP_RESEND_PATH as string | undefined) || '/api/v1/auth/resend-verification',
 };
+
+/** "Ada Obi Eze" -> { firstName: "Ada", lastName: "Obi Eze" }. Null if only one name was given. */
+export function splitName(full: string): { firstName: string; lastName: string } | null {
+  const parts = full.trim().split(/\s+/).filter(Boolean);
+  return parts.length >= 2 ? { firstName: parts[0], lastName: parts.slice(1).join(' ') } : null;
+}
 
 /** "8012345678" -> "+2348012345678" */
 export const formatPhone = (national: string) => `+234${national.replace(/\D/g, '').replace(/^0/, '')}`;
@@ -80,6 +87,12 @@ function messageOf(body: unknown): string | undefined {
   if (typeof body === 'string' && body.length < 200) return body;
   if (body && typeof body === 'object') {
     const obj = body as Record<string, unknown>;
+    if (Array.isArray(obj.errors)) {
+      const messages = (obj.errors as unknown[])
+        .map((item) => (typeof item === 'string' ? item : item && typeof item === 'object' ? (item as Record<string, unknown>).message ?? (item as Record<string, unknown>).msg : undefined))
+        .filter((text): text is string => typeof text === 'string');
+      if (messages.length) return messages.slice(0, 3).join('. ');
+    }
     for (const key of ['message', 'error', 'msg']) {
       if (typeof obj[key] === 'string') return obj[key] as string;
     }
@@ -197,11 +210,12 @@ type Body = Record<string, unknown>;
 
 export const auth = {
   /** POST /register */
-  register: (input: { name: string; email: string; phone: string; password: string; role: 'client' | 'provider' }) =>
+  register: (input: { firstName: string; lastName: string; email: string; phone: string; password: string; role: 'client' | 'provider' }) =>
     post(
       '/api/v1/auth/register',
       {
-        [AUTH_FIELDS.name]: input.name,
+        [AUTH_FIELDS.firstName]: input.firstName,
+        [AUTH_FIELDS.lastName]: input.lastName,
         [AUTH_FIELDS.email]: input.email,
         [AUTH_FIELDS.phone]: input.phone,
         [AUTH_FIELDS.password]: input.password,
@@ -256,6 +270,8 @@ export const providers = {
   payoutBanks: () => get('/api/v1/providers/payout/banks'),
   /** POST /payout/account */
   setPayoutAccount: (body: Body) => post('/api/v1/providers/payout/account', body),
+  /** GET /demo (added by the AI team; response shape unknown) */
+  demo: () => get('/api/v1/providers/demo'),
 };
 
 /* 4. /api/v1/services */
@@ -488,6 +504,7 @@ if (import.meta.env.DEV) {
       ['GET /bookings/my-bookings', bookings.mine],
       ['GET /payments/my-payments', payments.mine],
       ['GET /providers/profile', providers.getProfile],
+      ['GET /providers/demo', providers.demo],
       ['GET /verifications/my-status', verifications.myStatus],
       ['GET /portfolios/my-portfolio', portfolios.mine],
       ['GET /providers/payout/banks', providers.payoutBanks],

@@ -7,7 +7,7 @@ import { btnClass } from '../components/Button';
 import { PasswordField, PhoneField, TextField } from '../components/Fields';
 import { useDocumentTitle } from '../lib/hooks';
 import { Sheet } from '../components/Sheet';
-import { LIVE_AUTH, OTP_CHANNEL, api, formatPhone, friendlyError } from '../lib/api';
+import { LIVE_AUTH, OTP_CHANNEL, api, formatPhone, friendlyError, splitName } from '../lib/api';
 import { toast } from '../lib/toast';
 
 interface Errors {
@@ -55,9 +55,14 @@ export function SignUp() {
 
     if (LIVE_AUTH) {
       // Live mode: create the account on the backend, which sends a 6-digit code.
+      const parts = splitName(state.name);
+      if (!parts) {
+        setErrors({ name: 'Enter your first and last name' });
+        return;
+      }
       setBusy(true);
       api.auth
-        .register({ name: state.name, email: state.email, phone: formatPhone(phone), password, role })
+        .register({ ...parts, email: state.email, phone: formatPhone(phone), password, role })
         .then(() => {
           toast(`We sent a verification code to your ${OTP_CHANNEL === 'phone' ? 'phone' : 'email'}`);
           navigate('/verify-otp', { state });
