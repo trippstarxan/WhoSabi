@@ -31,7 +31,7 @@ export function VerifyPhone() {
       return;
     }
     const session: Session = {
-      name: state.name ?? 'Danjuma',
+      name: state.name ?? '',
       email: state.email,
       phone: state.phone,
       role: state.role ?? 'client',

@@ -400,6 +400,11 @@ function StatusStep() {
           ) : (
             <HomeButton />
           )}
+          {!rejected && !needsInfo ? (
+            <button type="button" className="join__later" onClick={() => navigate('/join/profile')}>
+              Build your profile
+            </button>
+          ) : null}
           <button type="button" className="join__later" onClick={() => setSupport(true)}>
             Contact support
           </button>

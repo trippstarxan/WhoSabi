@@ -7,7 +7,14 @@ export type VerificationStatus = 'draft' | 'pending' | 'info_required' | 'verifi
 
 export const ID_TYPES = ['National ID (NIN)', 'International passport', 'Driver’s licence', 'Voter’s card'];
 
+export interface PublicProfile {
+  name: string; job: string; skills: string; city: string; coverage: string;
+  available: string; service: string; price: string;
+  bio?: string; photo?: string; work?: string; published?: boolean;
+}
+
 export interface ProviderSetup {
+  profile?: PublicProfile;
   category?: 'artisan' | 'digital';
   idType?: string;
   idName?: string;

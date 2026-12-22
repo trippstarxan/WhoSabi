@@ -6,7 +6,7 @@ import { LogoMark } from '../components/Logo';
 import { btnClass } from '../components/Button';
 import { PasswordField, TextField } from '../components/Fields';
 import { useDocumentTitle } from '../lib/hooks';
-import { firstName, getSession, setSession } from '../lib/session';
+import { firstName, getSession, setSession, rememberedName } from '../lib/session';
 import { toast } from '../lib/toast';
 import { LIVE_AUTH, api, friendlyError, identityFrom } from '../lib/api';
 import { readAuthResponse, setAccessToken, setRefreshToken } from '../lib/auth';
@@ -69,7 +69,7 @@ export function Login() {
       return;
     }
 
-    const name = session?.name ?? 'Danjuma';
+    const name = rememberedName(identifier) ?? '';
     setSession({
       name,
       email: identifier.includes('@') ? identifier.trim() : session?.email,

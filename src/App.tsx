@@ -19,8 +19,10 @@ import { PaymentSuccess } from './screens/PaymentSuccess';
 import { SearchResults } from './screens/SearchResults';
 import { MyJobs } from './screens/MyJobs';
 import { Notifications } from './screens/Notifications';
-import { AdminOverview, AdminVerification, AdminDisputes, AdminRequests, AdminTransactions } from './screens/Admin';
+import { AdminOverview, AdminVerification, AdminDisputes, AdminRequests, AdminTransactions, AdminUsers, AdminReports, AdminReferrals } from './screens/Admin';
 import { JoinCategory, JoinId, JoinStatus } from './screens/ProviderSetup';
+import { BuildProfile, SabiBuilder, PreviewProfile, ManageProfile } from './screens/ProviderBuild';
+import { Dashboard, Earnings, Pass, Rewards } from './screens/ProviderHub';
 import { Toaster } from './lib/toast';
 
 const ROUTES: Array<{ path: string; element: ComponentType }> = [
@@ -49,9 +51,20 @@ const ROUTES: Array<{ path: string; element: ComponentType }> = [
   { path: '/admin/disputes', element: AdminDisputes },
   { path: '/admin/requests', element: AdminRequests },
   { path: '/admin/transactions', element: AdminTransactions },
+  { path: '/admin/users', element: AdminUsers },
+  { path: '/admin/reports', element: AdminReports },
+  { path: '/admin/referrals', element: AdminReferrals },
   { path: '/join/category', element: JoinCategory },
   { path: '/join/id', element: JoinId },
   { path: '/join/status', element: JoinStatus },
+  { path: '/join/profile', element: BuildProfile },
+  { path: '/join/sabi', element: SabiBuilder },
+  { path: '/join/preview', element: PreviewProfile },
+  { path: '/join/manage', element: ManageProfile },
+  { path: '/pro', element: Dashboard },
+  { path: '/pro/earnings', element: Earnings },
+  { path: '/pro/pass', element: Pass },
+  { path: '/pro/rewards', element: Rewards },
 ];
 
 function ScrollToTop() {

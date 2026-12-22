@@ -57,7 +57,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
           </span>
           <span>
             <strong style={{ display: 'block', color: 'var(--ink)', fontSize: 16, lineHeight: '24px' }}>
-              {session?.name ?? 'Danjuma'}
+              {session?.name || 'Guest'}
             </strong>
             <span style={{ fontSize: 12 }}>
               {session?.email ?? session?.phone ?? 'Client account'}

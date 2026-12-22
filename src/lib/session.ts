@@ -22,8 +22,24 @@ export function getSession(): Session | null {
   }
 }
 
+const NAMES_KEY = 'whosabi.names';
+
+/** Name saved on this device for an email or phone number; survives logout. */
+export function rememberedName(id: string): string | undefined {
+  try {
+    return JSON.parse(localStorage.getItem(NAMES_KEY) ?? '{}')[id.trim().toLowerCase()];
+  } catch {
+    return undefined;
+  }
+}
+
 export function setSession(session: Session) {
   try {
+    const names = JSON.parse(localStorage.getItem(NAMES_KEY) ?? '{}');
+    for (const id of [session.email, session.phone]) {
+      if (id && session.name) names[id.trim().toLowerCase()] = session.name;
+    }
+    localStorage.setItem(NAMES_KEY, JSON.stringify(names));
     localStorage.setItem(SESSION_KEY, JSON.stringify(session));
   } catch {
     /* storage may be unavailable in private mode */
@@ -38,7 +54,7 @@ export function clearSession() {
   }
 }
 
-export function firstName(name: string | undefined, fallback = 'Danjuma') {
+export function firstName(name: string | undefined, fallback = 'there') {
   const clean = (name ?? '').trim();
   if (!clean) return fallback;
   return clean.split(/\s+/)[0];

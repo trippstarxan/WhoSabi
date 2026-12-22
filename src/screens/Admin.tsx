@@ -7,7 +7,7 @@ import { formatNaira } from '../lib/format';
 import { ago } from '../lib/notifications';
 import { adminLog, isAdminDemo, logAdmin, setAdminDemo } from '../lib/admin';
 import { getProviderSetup, saveProviderSetup } from '../lib/providerSetup';
-import { firstName, listJobs, updateJob, type Job } from '../lib/session';
+import { firstName, listJobs, updateJob, type Job, getSession } from '../lib/session';
 import { toast } from '../lib/toast';
 
 /* Helpers ------------------------------------------------------------------ */
@@ -87,13 +87,13 @@ function Shell({ title, children }: { title: string; children: ReactNode }) {
 
   const nav: Array<{ to?: string; label: string; count?: number }> = [
     { to: '/admin', label: 'Overview' },
-    { label: 'Users' },
+    { to: '/admin/users', label: 'Users' },
     { to: '/admin/verification', label: 'Verification', count: pendingVerification },
-    { label: 'Reports and Moderation' },
+    { to: '/admin/reports', label: 'Reports and Moderation' },
     { to: '/admin/requests', label: 'Service Requests', count: jobs.length },
     { to: '/admin/transactions', label: 'Transactions' },
     { to: '/admin/disputes', label: 'Disputes', count: openDisputes },
-    { label: 'Referrals' },
+    { to: '/admin/referrals', label: 'Referrals' },
   ];
 
   return (
@@ -523,6 +523,18 @@ export function AdminDisputes() {
                 <dt>Amount in escrow</dt>
                 <dd>{job.payment ? formatNaira(job.payment.amount) : '—'}</dd>
               </div>
+              <div>
+                <dt>Provider statement</dt>
+                <dd>{job.messages?.filter((m) => m.from === 'provider').map((m) => m.text).join(' ') || 'Not yet received'}</dd>
+              </div>
+              <div>
+                <dt>Work photos</dt>
+                <dd>
+                  {job.attachments?.length
+                    ? job.attachments.map((src, i) => <img key={i} src={src} alt={`Attachment ${i + 1}`} width={72} />)
+                    : 'None attached'}
+                </dd>
+              </div>
               {job.dispute?.adminNote ? (
                 <div>
                   <dt>Admin note</dt>
@@ -541,6 +553,16 @@ export function AdminDisputes() {
                   }}
                 >
                   Resolve this dispute
+                </button>
+                <button
+                  type="button"
+                  className={btnClass('outline')}
+                  onClick={() => {
+                    logAdmin(`Requested more evidence · ${jobRef(job, 'D')}`);
+                    toast('Request recorded (test). No message is sent');
+                  }}
+                >
+                  Request more evidence
                 </button>
               </div>
             ) : null}
@@ -655,6 +677,45 @@ export function AdminTransactions() {
           })}
         </section>
       )}
+    </Shell>
+  );
+}
+
+/* Monitoring queues -------------------------------------------------------- */
+
+export function AdminUsers() {
+  const session = getSession();
+  return (
+    <Shell title="Users">
+      <section className="adm__panel">
+        {session ? (
+          <div className="adm__row">
+            <span className="adm__cell">
+              <strong>{session.name || 'Unnamed account'}</strong>
+              <small>{session.role} · {session.email ?? session.phone ?? 'No contact saved'}</small>
+            </span>
+            <Chip tone="ok">Signed in</Chip>
+          </div>
+        ) : (
+          <Empty>No one is signed in on this browser.</Empty>
+        )}
+      </section>
+    </Shell>
+  );
+}
+
+export function AdminReports() {
+  return (
+    <Shell title="Reports and Moderation">
+      <Empty>No reports to review. Reports aren’t collected in this demo yet.</Empty>
+    </Shell>
+  );
+}
+
+export function AdminReferrals() {
+  return (
+    <Shell title="Referrals">
+      <Empty>No referrals to review. Referral tracking isn’t connected yet.</Empty>
     </Shell>
   );
 }
