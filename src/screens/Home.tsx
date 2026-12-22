@@ -57,7 +57,16 @@ export function Home() {
                 <button
                   type="button"
                   className="location-pill"
-                  onClick={() => setPlace((current) => (current === 'Lagos' ? 'Abuja' : 'Lagos'))}
+                  onClick={() => {
+                    const next = place === 'Lagos' ? 'Abuja' : 'Lagos';
+                    setPlace(next);
+                    // Remembered so Sabi can pass it to the AI as a filter. Only set when the person picks a place.
+                    try {
+                      localStorage.setItem('whosabi.place', next);
+                    } catch {
+                      /* ignore */
+                    }
+                  }}
                   aria-label={`Change location, currently ${place}`}
                 >
                   <Icon name="mapPin" size={16} />

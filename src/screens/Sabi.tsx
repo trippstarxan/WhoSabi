@@ -7,7 +7,7 @@ import { matchProviders, type Provider } from '../data/providers';
 import { useDocumentTitle } from '../lib/hooks';
 import { firstName, getSession } from '../lib/session';
 import { toast } from '../lib/toast';
-import { chatWithSabi } from '../lib/api';
+import { chatWithSabi, friendlyError, type ChatFilters } from '../lib/api';
 import { SupportSheet } from '../components/SupportSheet';
 
 interface Message {
@@ -16,6 +16,8 @@ interface Message {
   text: string;
   providers?: Provider[];
   chips?: string[];
+  /** Where a Sabi reply came from, so it's clear whether the AI answered. */
+  source?: 'ai' | 'local' | 'error';
 }
 
 const WELCOME_CHIPS = [
@@ -26,11 +28,77 @@ const WELCOME_CHIPS = [
 
 const FOLLOW_UP_CHIPS = ['Compare both pros', 'Filter by budget', 'Show more in Lekki'];
 
+/**
+ * For testing the real AI: set VITE_SABI_FALLBACK=off and a failed AI call shows the error
+ * instead of quietly answering from the offline matcher.
+ */
+const FALLBACK_OFF = import.meta.env.VITE_SABI_FALLBACK === 'off';
+
+const savedPlace = (): string | undefined => {
+  try {
+    return localStorage.getItem('whosabi.place') ?? undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+/**
+ * Offline stand-in for small talk. The real assistant (the AI team's service) is meant to do this properly:
+ * answer greetings, hold a short helpful conversation, then lead to recommending professionals.
+ */
+function smallTalk(q: string): Omit<Message, 'id' | 'role' | 'source'> | null {
+  const text = q.trim().toLowerCase();
+
+  if (/^(hi|hello|hey|hiya|howdy|yo|gm|good\s+(morning|afternoon|evening|day))(\s+(there|sabi))?[\s!.,]*$/.test(text)) {
+    return {
+      text: 'Hello! I’m Sabi. Tell me what you need done, where you are and roughly what you want to spend, and I’ll suggest verified pros.',
+      chips: WELCOME_CHIPS,
+    };
+  }
+  if (/(how are you|how'?s it going|how far|how are things)/.test(text)) {
+    return {
+      text: 'Doing well, thank you for asking! What can I help you find today: a tradesperson, a designer, a developer?',
+      chips: WELCOME_CHIPS,
+    };
+  }
+  if (/^(okay|ok|alright|cool|great|nice|fine)[\s!.,]*$/.test(text)) {
+    return {
+      text: 'Great. What would you like to get done? Tell me the job and your area, and I’ll find someone for it.',
+      chips: WELCOME_CHIPS,
+    };
+  }
+  if (/^(thanks|thank you|thx|cheers)\b[\s!.,a-z]*$/.test(text)) {
+    return {
+      text: 'You’re welcome! If you have another job in mind, tell me what it is and I’ll find someone for it.',
+      chips: WELCOME_CHIPS,
+    };
+  }
+  if (/^(bye|goodbye|see you|later)\b/.test(text)) {
+    return { text: 'Take care! Come back any time you need a pro.' };
+  }
+  if (/(who are you|what are you|what can you do|how do you work|^help[\s!?.]*$)/.test(text)) {
+    return {
+      text: 'I’m Sabi, WhoSabi’s assistant. I help you find verified artisans and digital freelancers, explain how payment protection works, and point you to a person when you need one. What do you need done?',
+      chips: WELCOME_CHIPS,
+    };
+  }
+  if (/(i don'?t know|not sure|any suggestion|what do you recommend|recommend me)/.test(text)) {
+    return {
+      text: 'No problem. Tell me what you’d like to achieve, for example a freshly painted room, a leaking pipe or a new website, and I’ll suggest who can help.',
+      chips: ['Find a painter in Lekki', 'I need a website developer', 'I need a 3D interior designer'],
+    };
+  }
+  return null;
+}
+
 let counter = 0;
 const nextId = () => `m${(counter += 1)}`;
 
 function buildReply(query: string): Omit<Message, 'id' | 'role'> {
   const q = query.toLowerCase();
+
+  const chat = smallTalk(query);
+  if (chat) return chat;
 
   if (/(payment|escrow|protect|refund|pay)/.test(q)) {
     return {
@@ -52,7 +120,7 @@ function buildReply(query: string): Omit<Message, 'id' | 'role'> {
   return {
     text: `Here ${matches.length > 1 ? 'are verified pros' : 'is a verified pro'} who can help: ${named}. ${
       matches.length > 1 ? 'Both are' : 'This pro is'
-    } identity-checked, with real client reviews on their profile.`,
+    } identity-checked, with real client reviews on their profile. To narrow it down, tell me your area and budget.`,
     providers: matches,
     chips: FOLLOW_UP_CHIPS,
   };
@@ -112,9 +180,27 @@ export function Sabi() {
     setPending(true);
     scrollToEnd();
 
-    chatWithSabi(text)
-      .then((answer) => (answer ? { text: answer, chips: FOLLOW_UP_CHIPS } : buildReply(text)))
-      .catch(() => buildReply(text))
+    // Filters are only what the person chose themselves: a place picked on Home, or ?location= and ?category= in the link.
+    const location = params.get('location') ?? savedPlace();
+    const category = params.get('category') ?? undefined;
+    const filters: ChatFilters | undefined =
+      location || category ? { ...(location ? { location } : {}), ...(category ? { category } : {}) } : undefined;
+
+    const offline = (query: string) => ({ ...buildReply(query), source: 'local' as const });
+    const failed = (reason: string) => ({
+      text: `The AI assistant couldn’t answer: ${reason}. Offline mode is switched off for testing.`,
+      source: 'error' as const,
+    });
+
+    chatWithSabi(text, filters)
+      .then((answer) =>
+        answer
+          ? { text: answer, chips: FOLLOW_UP_CHIPS, source: 'ai' as const }
+          : FALLBACK_OFF
+            ? failed('the backend address isn’t configured')
+            : offline(text),
+      )
+      .catch((err) => (FALLBACK_OFF ? failed(friendlyError(err, 'the server returned an error')) : offline(text)))
       .then((reply) => {
         setMessages((prev) => [...prev, { id: nextId(), role: 'sabi', ...reply }]);
         setPending(false);
@@ -174,6 +260,12 @@ export function Sabi() {
             <div className={message.role === 'user' ? 'bubble bubble--user sabi__bubble' : 'bubble sabi__bubble'}>
               {message.text}
             </div>
+
+            {message.role === 'sabi' && message.source ? (
+              <span className="sabi__source">
+                {message.source === 'ai' ? 'Sabi AI' : message.source === 'local' ? 'Offline mode' : 'Not answered'}
+              </span>
+            ) : null}
 
             {message.providers?.length ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>

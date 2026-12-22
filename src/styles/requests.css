@@ -1557,3 +1557,12 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.sabi__source {
+  align-self: flex-start;
+  margin-top: -6px;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--n-500);
+}
