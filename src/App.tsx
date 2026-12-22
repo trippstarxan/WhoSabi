@@ -33,6 +33,7 @@ const ROUTES: Array<{ path: string; element: ComponentType }> = [
   { path: '/forgot-password', element: ForgotPassword },
   { path: '/verify-recovery', element: VerifyRecovery },
   { path: '/reset-password', element: ResetPassword },
+  { path: '/reset-password/:token', element: ResetPassword },
   { path: '/home', element: Home },
   { path: '/sabi', element: Sabi },
   { path: '/provider/:id', element: ProviderProfile },

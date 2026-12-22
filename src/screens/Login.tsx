@@ -39,15 +39,15 @@ export function Login() {
     if (Object.keys(next).length) return;
 
     if (LIVE_AUTH) {
-      // Live mode: real login with the email or phone number on the account.
+      // Live mode: real login. The backend accepts an email address and password.
       const identity = identityFrom(identifier);
-      if (!identity) {
-        setErrors({ identifier: 'Enter the email or phone number on your account' });
+      if (!identity || !('email' in identity)) {
+        setErrors({ identifier: 'Log in with the email address on your account' });
         return;
       }
       setBusy(true);
       api.auth
-        .login({ identity, password })
+        .login({ email: identity.email, password })
         .then(async (data) => {
           const tokens = readAuthResponse(data);
           if (!tokens.accessToken) throw new Error('The login response had no access token');
@@ -59,7 +59,7 @@ export function Login() {
           } catch {
             /* fall back to the user in the login response */
           }
-          const live = sessionFromUser(profile, 'email' in identity ? { email: identity.email } : { phone: identity.phone });
+          const live = sessionFromUser(profile, { email: identity.email });
           setSession(live);
           toast(`Welcome back, ${firstName(live.name)}`);
           navigate(live.role === 'provider' && !getProviderSetup().submittedAt ? '/join/category' : '/home', { replace: true });

@@ -1,18 +1,20 @@
 import { useState, type FormEvent } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AuthShell } from '../components/AuthShell';
 import { Icon } from '../components/Icons';
 import { btnClass } from '../components/Button';
 import { PasswordField } from '../components/Fields';
 import { useDocumentTitle } from '../lib/hooks';
 import { toast } from '../lib/toast';
-import { LIVE_AUTH, api, friendlyError, identityFrom } from '../lib/api';
+import { LIVE_AUTH, api, friendlyError } from '../lib/api';
 
 export function ResetPassword() {
   useDocumentTitle('Choose a new password');
   const navigate = useNavigate();
-  const location = useLocation();
-  const recovery = (location.state ?? {}) as { identifier?: string; code?: string };
+  // Live mode: the emailed reset link carries the token, as /reset-password?token=... or /reset-password/<token>.
+  const { token: pathToken } = useParams();
+  const [query] = useSearchParams();
+  const token = pathToken ?? query.get('token') ?? '';
   const [busy, setBusy] = useState(false);
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -25,16 +27,19 @@ export function ResetPassword() {
     if (confirm !== password) next.confirm = 'Both passwords must match';
     setErrors(next);
     if (Object.keys(next).length) return;
-    const identity = identityFrom(recovery.identifier ?? '');
-    if (LIVE_AUTH && identity) {
+    if (LIVE_AUTH) {
+      if (!token) {
+        setErrors({ password: 'This reset link is missing its token. Open the link in your email again.' });
+        return;
+      }
       setBusy(true);
       api.auth
-        .resetPassword({ identity, otp: recovery.code ?? '', password })
+        .resetPassword({ token, password })
         .then(() => {
           toast('Password updated — log in to continue');
-          navigate('/login', { replace: true, state: { email: recovery.identifier } });
+          navigate('/login', { replace: true });
         })
-        .catch((err) => setErrors({ password: friendlyError(err, 'We couldn’t update your password. Check the code and try again.') }))
+        .catch((err) => setErrors({ password: friendlyError(err, 'We couldn’t update your password. The link may have expired.') }))
         .finally(() => setBusy(false));
       return;
     }

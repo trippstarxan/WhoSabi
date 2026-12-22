@@ -5,6 +5,7 @@ import { Icon } from '../components/Icons';
 import { btnClass } from '../components/Button';
 import { TextField } from '../components/Fields';
 import { useDocumentTitle } from '../lib/hooks';
+import { toast } from '../lib/toast';
 import { LIVE_AUTH, api, friendlyError, identityFrom } from '../lib/api';
 
 export function ForgotPassword() {
@@ -22,15 +23,18 @@ export function ForgotPassword() {
     }
     if (LIVE_AUTH) {
       const identity = identityFrom(identifier);
-      if (!identity) {
-        setError('Enter the email or phone number on your account');
+      if (!identity || !('email' in identity)) {
+        setError('Enter the email address on your account');
         return;
       }
       setBusy(true);
       api.auth
         .forgotPassword(identity)
-        .then(() => navigate('/verify-recovery', { state: { identifier: identifier.trim() } }))
-        .catch((err) => setError(friendlyError(err, 'We couldn’t send a code. Please try again.')))
+        .then(() => {
+          toast('If that email has an account, we’ve sent a reset link. It expires in 15 minutes.');
+          navigate('/login', { replace: true, state: { email: identity.email } });
+        })
+        .catch((err) => setError(friendlyError(err, 'We couldn’t send the reset link. Please try again.')))
         .finally(() => setBusy(false));
       return;
     }

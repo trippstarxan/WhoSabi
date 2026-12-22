@@ -6,7 +6,7 @@ import { clearTokens, getAccessToken, getRefreshToken, readAuthResponse, setAcce
  * Settings (in .env.local, or Vercel's environment variables):
  *   VITE_API_BASE_URL     https://whosabi.onrender.com      (without /api/v1). Without it the app runs in demo mode.
  *   VITE_LIVE_AUTH        1 turns on real sign-up, OTP and login. Leave unset for the safe demo.
- *   VITE_OTP_CHANNEL      phone (default) or email: where the sign-up OTP goes.
+ *   VITE_OTP_CHANNEL      email (default) or phone: where the sign-up OTP goes. The backend verifies by email.
  *   VITE_OTP_VERIFY_PATH  Optional. Path that verifies the OTP. Defaults to the documented /api/v1/auth/verify-email.
  *   VITE_OTP_RESEND_PATH  Optional. Path that resends the OTP. Defaults to the documented /api/v1/auth/resend-verification.
  *   VITE_API_CREDENTIALS  1 lets the browser send the refresh cookie. Only works if the backend allows credentials in CORS.
@@ -32,13 +32,14 @@ export const AUTH_FIELDS = {
   password: 'password',
   role: 'role',
   otp: 'otp',
+  token: 'token',
   newPassword: 'password',
 } as const;
 
 export const ROLE_VALUES = { client: 'client', provider: 'provider' } as const;
 
-/** Where the sign-up OTP is sent. The backend engineer says phone. */
-export const OTP_CHANNEL: 'phone' | 'email' = import.meta.env.VITE_OTP_CHANNEL === 'email' ? 'email' : 'phone';
+/** Where the sign-up OTP is sent. The backend's verify-email endpoint takes an email address and a 6-digit otp. */
+export const OTP_CHANNEL: 'phone' | 'email' = import.meta.env.VITE_OTP_CHANNEL === 'phone' ? 'phone' : 'email';
 
 /**
  * The document only lists verify-email and resend-verification. If the phone OTP has its own endpoints,
@@ -228,9 +229,9 @@ export const auth = {
     post(AUTH_PATHS.verify, { ...identityBody(input.identity), [AUTH_FIELDS.otp]: input.otp }, false),
   /** POST /resend-verification by default. See AUTH_PATHS. */
   resendOtp: (identity: Identity) => post(AUTH_PATHS.resend, identityBody(identity), false),
-  /** POST /login: with an email or a phone number */
-  login: (input: { identity: Identity; password: string }) =>
-    post('/api/v1/auth/login', { ...identityBody(input.identity), [AUTH_FIELDS.password]: input.password }, false),
+  /** POST /login: email and password (the endpoint does not accept a phone number) */
+  login: (input: { email: string; password: string }) =>
+    post('/api/v1/auth/login', { [AUTH_FIELDS.email]: input.email, [AUTH_FIELDS.password]: input.password }, false),
   /** POST /refresh-token (called automatically when a request returns 401) */
   refreshToken: () => post('/api/v1/auth/refresh-token', getRefreshToken() ? { refreshToken: getRefreshToken() } : {}, false),
   /** POST /logout */
@@ -243,13 +244,9 @@ export const auth = {
   },
   /** POST /forgot-password */
   forgotPassword: (identity: Identity) => post('/api/v1/auth/forgot-password', identityBody(identity), false),
-  /** POST /reset-password */
-  resetPassword: (input: { identity: Identity; otp: string; password: string }) =>
-    post(
-      '/api/v1/auth/reset-password',
-      { ...identityBody(input.identity), [AUTH_FIELDS.otp]: input.otp, [AUTH_FIELDS.newPassword]: input.password },
-      false,
-    ),
+  /** POST /reset-password: the token from the emailed reset link, plus the new password */
+  resetPassword: (input: { token: string; password: string }) =>
+    post('/api/v1/auth/reset-password', { [AUTH_FIELDS.token]: input.token, [AUTH_FIELDS.newPassword]: input.password }, false),
 };
 
 /* 2. /api/v1/users */
